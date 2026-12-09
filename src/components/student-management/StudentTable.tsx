@@ -395,8 +395,10 @@ export default function StudentTable({
                           {student.major}
                         </div>
                         <div className="max-w-[150px] truncate text-[11px] text-slate-700 dark:text-slate-300">
-                          {student.faculty} • {t.form.yearPrefix}{" "}
-                          {student.academicYear}
+                          {student.faculty} •{" "}
+                          {student.academicYear === 6
+                            ? t.form.graduateYear
+                            : `${t.form.yearPrefix} ${student.academicYear}`}
                         </div>
                       </td>
 

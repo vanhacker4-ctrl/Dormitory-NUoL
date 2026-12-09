@@ -20,7 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { NAV_ITEMS } from "../data/dormitoryData";
-import { TRANSLATIONS } from "../i18n/translations";
+import { TRANSLATIONS, interpolate } from "../i18n/translations";
 import { useStudentStore } from "../store/useStudentStore";
 import type { CameraPresetId, ThemeMode } from "../types/dormitory";
 import type { LanguageCode } from "../types/student";
@@ -125,12 +125,36 @@ export default function Navbar({
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
-  const { language, setLanguage, setPortalView } = useStudentStore();
+  const language = useStudentStore((s) => s.language);
+  const setLanguage = useStudentStore((s) => s.setLanguage);
+  const setPortalView = useStudentStore((s) => s.setPortalView);
   const t = TRANSLATIONS[language];
 
   const getLocalizedNavLabel = (id: string, fallback: string) => {
-    if (id === "student-management") return t.nav.studentPortal;
-    return fallback;
+    switch (id) {
+      case "hero":
+        return t.nav.home;
+      case "about":
+        return t.nav.about;
+      case "dormitory-3d":
+        return t.nav.dormitory3d;
+      case "floors":
+        return t.nav.floors;
+      case "rooms":
+        return t.nav.rooms;
+      case "room-gallery":
+        return t.nav.roomGallery;
+      case "facilities":
+        return t.nav.facilities;
+      case "announcements":
+        return t.nav.announcements;
+      case "student-management":
+        return t.nav.studentPortal;
+      case "contact":
+        return t.nav.contact;
+      default:
+        return fallback;
+    }
   };
 
   useEffect(() => {
@@ -191,25 +215,25 @@ export default function Navbar({
         <button
           type="button"
           onClick={() => handleLinkClick("hero")}
-          className="group relative z-20 flex shrink-0 cursor-pointer items-center gap-2.5 rounded-xl pr-1 text-left focus:outline-none"
+          className="group relative z-20 flex min-w-0 shrink cursor-pointer items-center gap-2.5 rounded-xl pr-1 text-left focus:outline-none"
         >
           <NuolLogo
             size="sm"
-            className="transition-transform duration-200 group-hover:scale-105"
+            className="shrink-0 transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="leading-tight whitespace-nowrap">
-            <span className="font-display flex items-center gap-1.5 text-xs font-extrabold tracking-wider whitespace-nowrap text-slate-950 sm:text-[13px] dark:text-white">
-              <span>NUOL DORMITORY HUB</span>
+          <span className="min-w-0 leading-tight whitespace-nowrap">
+            <span className="font-display flex items-center gap-1.5 truncate text-xs font-extrabold tracking-wider whitespace-nowrap text-slate-950 sm:text-[13px] dark:text-white">
+              <span className="truncate">{t.site.brandTitle}</span>
             </span>
-            <span className="mt-0.5 flex items-center gap-1.5 text-[10px] font-semibold tracking-wide whitespace-nowrap text-cyan-800 dark:text-amber-300/90">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-              <span>DONG DOK CAMPUS • 3D RESIDENCE</span>
+            <span className="mt-0.5 flex items-center gap-1.5 truncate text-[10px] font-semibold tracking-wide whitespace-nowrap text-cyan-800 dark:text-amber-300/90">
+              <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 dark:bg-emerald-400" />
+              <span className="truncate">{t.site.brandSubtitle}</span>
             </span>
           </span>
         </button>
 
-        {/* Center Navigation Track */}
-        <div className="relative z-20 hidden items-center gap-1 rounded-xl bg-slate-900/5 p-1 ring-1 ring-slate-900/10 md:flex dark:bg-white/5 dark:ring-white/10">
+        {/* Center Navigation Track (Desktop lg+) */}
+        <div className="relative z-20 hidden items-center gap-1 rounded-xl bg-slate-900/5 p-1 ring-1 ring-slate-900/10 lg:flex dark:bg-white/5 dark:ring-white/10">
           {/* Core 3D & Floor Links (Desktop lg+) */}
           <motion.div
             variants={navLinkListVariants}
@@ -235,7 +259,7 @@ export default function Navbar({
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0 opacity-85" />
-                  <span>{item.shortLabel}</span>
+                  <span>{getLocalizedNavLabel(item.id, item.shortLabel)}</span>
                 </motion.button>
               );
             })}
@@ -268,7 +292,7 @@ export default function Navbar({
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5 shrink-0 opacity-80" />
-              <span>All Sections</span>
+              <span>{t.nav.allSections}</span>
               <ChevronDown
                 className={`h-3 w-3 shrink-0 transition-transform duration-150 ${
                   dropdownOpen ? "rotate-180" : ""
@@ -288,7 +312,9 @@ export default function Navbar({
                 >
                   <div className="mb-1.5 flex items-center justify-between border-b border-slate-900/10 px-2.5 py-1.5 dark:border-white/10">
                     <span className="text-[11px] font-extrabold text-cyan-900 dark:text-amber-300">
-                      All {NAV_ITEMS.length} Sections
+                      {interpolate(t.site.allSectionsCount, {
+                        count: NAV_ITEMS.length,
+                      })}
                     </span>
                     <span className="font-display text-[10px] font-bold text-slate-600 dark:text-slate-400">
                       3D • {String(currentFrame).padStart(2, "0")}/50
@@ -350,11 +376,11 @@ export default function Navbar({
             <button
               type="button"
               onClick={onResetScrollCamera}
-              title="Resume scroll synchronization"
+              title={t.site.resumeScrollSyncTitle}
               className="relative z-20 hidden h-8 cursor-pointer items-center gap-1.5 rounded-xl bg-amber-500/20 px-2.5 text-[11px] font-bold whitespace-nowrap text-amber-950 ring-1 ring-amber-600/40 transition-colors hover:bg-amber-500/30 xl:inline-flex dark:text-amber-200"
             >
               <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-              <span>Scroll Sync</span>
+              <span>{t.site.scrollSyncBtn}</span>
             </button>
           ) : (
             <span className="hidden h-8 items-center gap-1.5 rounded-xl bg-emerald-500/15 px-2.5 text-[11px] font-bold whitespace-nowrap text-emerald-950 ring-1 ring-emerald-600/30 2xl:inline-flex dark:text-emerald-200">
@@ -393,10 +419,14 @@ export default function Navbar({
               onClick={onTogglePanels}
               title={
                 panelsVisible
-                  ? "Hide text panels to view pure 3D picture"
-                  : "Show text panels"
+                  ? t.site.hidePanelsTitle
+                  : t.site.showPanelsTitle
               }
-              aria-label={panelsVisible ? "Hide text panels" : "Show text panels"}
+              aria-label={
+                panelsVisible
+                  ? t.site.hidePanelsTitle
+                  : t.site.showPanelsTitle
+              }
               className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg text-slate-900 transition-colors hover:bg-slate-900/10 dark:text-slate-100 dark:hover:bg-white/12"
             >
               {panelsVisible ? (
@@ -422,12 +452,12 @@ export default function Navbar({
               {theme === "dark" ? (
                 <>
                   <Sun className="h-3.5 w-3.5 text-amber-300" />
-                  <span className="hidden sm:inline">Light</span>
+                  <span className="hidden lg:inline">{t.site.lightMode}</span>
                 </>
               ) : (
                 <>
                   <Moon className="h-3.5 w-3.5 text-indigo-700" />
-                  <span className="hidden sm:inline">Dark</span>
+                  <span className="hidden lg:inline">{t.site.darkMode}</span>
                 </>
               )}
             </button>
@@ -463,7 +493,9 @@ export default function Navbar({
           >
             <div className="mb-2 flex items-center justify-between border-b border-slate-900/10 pb-2 dark:border-white/10">
               <span className="text-[11px] font-extrabold text-cyan-900 dark:text-amber-300">
-                NUOL Dormitory Navigation ({NAV_ITEMS.length})
+                {interpolate(t.site.navDrawerTitle, {
+                  count: NAV_ITEMS.length,
+                })}
               </span>
               <span className="font-display text-[10px] font-bold text-slate-700 dark:text-slate-300">
                 3D • {String(currentFrame).padStart(2, "0")}/50
@@ -521,7 +553,7 @@ export default function Navbar({
 
             <div className="mt-2.5 flex items-center justify-between rounded-xl bg-slate-900/5 px-3 py-2 sm:hidden dark:bg-white/5">
               <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200">
-                Language
+                {t.site.languageLabel}
               </span>
               <div className="flex gap-1">
                 {LANG_OPTIONS.map((opt) => (
@@ -551,7 +583,7 @@ export default function Navbar({
                 className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-amber-500/20 px-3 py-2 text-xs font-semibold text-amber-900 ring-1 ring-amber-600/40 dark:text-amber-200"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                <span>Resume 3D Scroll Sync</span>
+                <span>{t.site.resumeScrollSync}</span>
               </button>
             ) : null}
           </motion.div>

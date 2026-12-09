@@ -476,13 +476,21 @@ export class NeonFunctionsStudentService implements IStudentService {
   async loginAdmin(username: string, passcode: string): Promise<AdminSession> {
     const res = await this.requestJson<{
       token: string;
-      role: "admin" | "staff";
+      role: "admin" | "staff" | "leader";
       username: string;
       displayName: string;
       expiresAt: string;
+      leaderSlot?: 1 | 2 | 3;
+      assignedFloor?: 1 | 2 | 3 | null;
+      permissions?: AdminSession["permissions"];
     }>("/api/v1/admin/login", {
       method: "POST",
-      body: JSON.stringify({ username, passcode }),
+      body: JSON.stringify({
+        email: username,
+        password: passcode,
+        username,
+        passcode,
+      }),
     });
 
     return {
@@ -492,6 +500,9 @@ export class NeonFunctionsStudentService implements IStudentService {
       displayName: res.displayName,
       token: res.token,
       expiresAt: res.expiresAt,
+      leaderSlot: res.leaderSlot,
+      assignedFloor: res.assignedFloor,
+      permissions: res.permissions,
       signedInAt: new Date().toISOString(),
     };
   }
@@ -613,10 +624,27 @@ export class NeonFunctionsStudentService implements IStudentService {
   }
 }
 
-const resolvedNeonApiUrl =
-  (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE_URL) ||
-  (typeof __NEON_API_URL__ !== "undefined" ? __NEON_API_URL__ : "");
+const explicitApiBase =
+  typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE_URL
+    ? String(import.meta.env.VITE_API_BASE_URL).trim()
+    : "";
 
-export const studentService: IStudentService = resolvedNeonApiUrl
-  ? new NeonFunctionsStudentService(resolvedNeonApiUrl)
-  : new LocalStorageStudentService();
+const resolvedNeonApiUrl = explicitApiBase || (typeof __NEON_API_URL__ !== "undefined" ? __NEON_API_URL__ : "");
+
+const useSameOriginApi =
+  !explicitApiBase &&
+  (resolvedNeonApiUrl.length === 0 ||
+    (typeof __LOCAL_API_BRIDGE__ !== "undefined" &&
+      __LOCAL_API_BRIDGE__ &&
+      typeof window !== "undefined" &&
+      (window.location.hostname === "127.0.0.1" ||
+        window.location.hostname === "localhost")));
+
+const effectiveApiBase = useSameOriginApi ? "" : resolvedNeonApiUrl;
+
+export const resolvedApiBaseUrl = effectiveApiBase;
+
+export const studentService: IStudentService =
+  useSameOriginApi || effectiveApiBase.length > 0
+    ? new NeonFunctionsStudentService(effectiveApiBase)
+    : new LocalStorageStudentService();

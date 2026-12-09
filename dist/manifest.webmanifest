@@ -1,0 +1,24 @@
+{
+  "name": "NUOL Dormitory Hub — Dong Dok Campus",
+  "short_name": "NUOL Dorm Hub",
+  "description": "NUOL Dormitory Hub — Dong Dok Campus 3D guide, student requests, leader portal, and real-time push notifications.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/nuol-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/nuol-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

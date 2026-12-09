@@ -15,8 +15,30 @@ export default function ScrollProgressRail({
   const t = TRANSLATIONS[language];
 
   const getLocalizedLabel = (id: string, fallback: string) => {
-    if (id === "student-management") return t.nav.studentPortal;
-    return fallback;
+    switch (id) {
+      case "hero":
+        return t.nav.home;
+      case "about":
+        return t.nav.about;
+      case "dormitory-3d":
+        return t.nav.dormitory3d;
+      case "floors":
+        return t.nav.floors;
+      case "rooms":
+        return t.nav.rooms;
+      case "room-gallery":
+        return t.nav.roomGallery;
+      case "facilities":
+        return t.nav.facilities;
+      case "announcements":
+        return t.nav.announcements;
+      case "student-management":
+        return t.nav.studentPortal;
+      case "contact":
+        return t.nav.contact;
+      default:
+        return fallback;
+    }
   };
 
   return (

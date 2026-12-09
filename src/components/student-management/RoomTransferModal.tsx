@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeftRight, BedDouble, Loader2, X } from "lucide-react";
 import { BUILDINGS, computeRoomOccupancies } from "../../data/roomInventory";
-import { TRANSLATIONS } from "../../i18n/translations";
+import { TRANSLATIONS, interpolate } from "../../i18n/translations";
 import type { TransferRoomRequest } from "../../types/api";
 import type { FloorNumber } from "../../types/dormitory";
 import type { LanguageCode, StudentRecord } from "../../types/student";
@@ -213,7 +213,10 @@ export default function RoomTransferModal({
                 <option key={r.code} value={r.code} disabled={r.freeBeds === 0}>
                   {r.code} ({r.occupiedBeds}/{r.bedCapacity}) —{" "}
                   {r.freeBeds > 0
-                    ? `${r.freeBeds} ${t.form.bedFreeTag}`
+                    ? interpolate(t.roomIntegration.freeBedsLabel, {
+                        free: r.freeBeds,
+                        capacity: r.bedCapacity,
+                      })
                     : t.roomIntegration.roomStatusFull}
                 </option>
               ))}

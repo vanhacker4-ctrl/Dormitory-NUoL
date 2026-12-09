@@ -1,10 +1,12 @@
-import { useEffect, useMemo } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   BedDouble,
+  BellRing,
   CheckCircle2,
+  ClipboardList,
   DoorOpen,
   Info,
   Lock,
@@ -17,7 +19,7 @@ import {
   computeRoomOccupancies,
   computeStudentStats,
 } from "../../data/roomInventory";
-import { TRANSLATIONS } from "../../i18n/translations";
+import { TRANSLATIONS, interpolate } from "../../i18n/translations";
 import { useStudentStore } from "../../store/useStudentStore";
 import type { FloorNumber } from "../../types/dormitory";
 import {
@@ -30,7 +32,13 @@ import {
 import NuolLogo from "../NuolLogo";
 import StudentForm from "./StudentForm";
 
+const PushNotificationsPanel = lazy(() => import("./PushNotificationsPanel"));
+const StudentRequestsPanel = lazy(() => import("./StudentRequestsPanel"));
+
 export default function StudentSelfPortal() {
+  const [portalTab, setPortalTab] = useState<"register" | "requests" | "push">(
+    "register"
+  );
   const {
     students,
     submitting,
@@ -248,22 +256,89 @@ export default function StudentSelfPortal() {
                 {item.floor}20)
               </div>
               <div className="mt-1.5 text-sm font-extrabold text-slate-950 dark:text-white">
-                {item.freeBeds} {t.form.bedFreeTag}
+                {interpolate(t.studentPortal.bedsFreeCount, {
+                  count: item.freeBeds,
+                })}
               </div>
               <div className="mt-0.5 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-                {item.freeRooms} {t.roomIntegration.roomStatusFree}
+                {interpolate(t.studentPortal.roomsFreeCount, {
+                  count: item.freeRooms,
+                })}
               </div>
             </motion.div>
           ))}
         </motion.div>
 
-        {/* Self-Registration Form OR Submission Receipt */}
+        {/* Self-Registration, Student Requests, & Push Notifications */}
         <div
           className="glass-surface-strong relative z-20 rounded-3xl p-5 sm:p-6"
           style={{ zIndex: 20 }}
         >
+          <div className="mb-5 flex flex-wrap gap-2 border-b border-slate-900/10 pb-4 dark:border-white/10">
+            <button
+              type="button"
+              onClick={() => setPortalTab("register")}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+                portalTab === "register"
+                  ? "bg-amber-500 text-slate-950 shadow-sm"
+                  : "glass-surface text-slate-800 hover:bg-amber-500/15 dark:text-slate-200"
+              }`}
+            >
+              <UserPlus className="h-3.5 w-3.5" />
+              <span>{t.studentPortal.tabRegister}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPortalTab("requests")}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+                portalTab === "requests"
+                  ? "bg-cyan-500 text-slate-950 shadow-sm"
+                  : "glass-surface text-slate-800 hover:bg-cyan-500/15 dark:text-slate-200"
+              }`}
+            >
+              <ClipboardList className="h-3.5 w-3.5" />
+              <span>{t.studentPortal.tabRequests}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPortalTab("push")}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
+                portalTab === "push"
+                  ? "bg-emerald-500 text-slate-950 shadow-sm"
+                  : "glass-surface text-slate-800 hover:bg-emerald-500/15 dark:text-slate-200"
+              }`}
+            >
+              <BellRing className="h-3.5 w-3.5" />
+              <span>{t.studentPortal.tabPush}</span>
+            </button>
+          </div>
+
           <AnimatePresence mode="wait">
-            {lastSelfSubmissionReceipt ? (
+            {portalTab === "requests" ? (
+              <motion.div
+                key="portal-requests"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: MOTION_TIMING.ease }}
+              >
+                <Suspense fallback={<div className="py-12 text-center text-xs font-semibold text-slate-600 dark:text-slate-300">Loading Student Requests...</div>}>
+                  <StudentRequestsPanel />
+                </Suspense>
+              </motion.div>
+            ) : portalTab === "push" ? (
+              <motion.div
+                key="portal-push"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: MOTION_TIMING.ease }}
+              >
+                <Suspense fallback={<div className="py-12 text-center text-xs font-semibold text-slate-600 dark:text-slate-300">Loading Push Notifications...</div>}>
+                  <PushNotificationsPanel />
+                </Suspense>
+              </motion.div>
+            ) : lastSelfSubmissionReceipt ? (
               <motion.div
                 key="receipt"
                 initial={{ opacity: 0, y: 12 }}

@@ -3,10 +3,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   ArrowLeft,
+  Eye,
+  EyeOff,
   Globe,
   KeyRound,
   Loader2,
   Lock,
+  Mail,
   Moon,
   Sun,
 } from "lucide-react";
@@ -40,16 +43,19 @@ export default function AdminLoginView({
     useStudentStore();
   const t = TRANSLATIONS[language];
 
-  const [username, setUsername] = useState("");
-  const [passcode, setPasscode] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setAuthError(null);
-    const ok = await loginAdmin(username, passcode);
+    const ok = await loginAdmin(email, password);
     if (!ok) {
-      setAuthError(t.adminPage.invalidCredentials);
+      setAuthError(
+        useStudentStore.getState().error || t.adminPage.invalidCredentials
+      );
     }
   };
 
@@ -153,38 +159,58 @@ export default function AdminLoginView({
           >
             <motion.div variants={cardItemVariants}>
               <label
-                htmlFor="admin-username"
+                htmlFor="admin-email"
                 className="mb-1 block text-[11px] font-bold text-slate-800 dark:text-slate-200"
               >
                 {t.adminPage.usernameLabel}
               </label>
-              <input
-                id="admin-username"
-                type="text"
-                autoComplete="username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="admin"
-                className="glass-surface w-full rounded-xl px-3 py-2.5 text-xs text-slate-950 placeholder:text-slate-500 focus:ring-2 focus:ring-amber-500 focus:outline-none dark:bg-slate-900/75 dark:text-white"
-              />
+              <div className="relative">
+                <Mail className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
+                <input
+                  id="admin-email"
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@gmail.com"
+                  className="glass-surface w-full rounded-xl py-2.5 pr-3 pl-9 text-xs text-slate-950 placeholder:text-slate-500 focus:ring-2 focus:ring-amber-500 focus:outline-none dark:bg-slate-900/75 dark:text-white"
+                />
+              </div>
             </motion.div>
 
             <motion.div variants={cardItemVariants}>
               <label
-                htmlFor="admin-passcode"
+                htmlFor="admin-password"
                 className="mb-1 block text-[11px] font-bold text-slate-800 dark:text-slate-200"
               >
                 {t.adminPage.passcodeLabel}
               </label>
-              <input
-                id="admin-passcode"
-                type="password"
-                autoComplete="current-password"
-                value={passcode}
-                onChange={(e) => setPasscode(e.target.value)}
-                placeholder="••••••••••••"
-                className="glass-surface w-full rounded-xl px-3 py-2.5 text-xs text-slate-950 placeholder:text-slate-500 focus:ring-2 focus:ring-amber-500 focus:outline-none dark:bg-slate-900/75 dark:text-white"
-              />
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="glass-surface w-full rounded-xl py-2.5 pr-9 pl-3 text-xs text-slate-950 placeholder:text-slate-500 focus:ring-2 focus:ring-amber-500 focus:outline-none dark:bg-slate-900/75 dark:text-white"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md p-1 text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-3.5 w-3.5" />
+                  ) : (
+                    <Eye className="h-3.5 w-3.5" />
+                  )}
+                </button>
+              </div>
             </motion.div>
 
             <AnimatePresence>
@@ -224,13 +250,7 @@ export default function AdminLoginView({
               <span>{t.adminPage.demoAuthNote}</span>
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-slate-800 dark:text-slate-200">
-              Sign in with username{" "}
-              <code className="font-mono font-bold">admin</code> (or{" "}
-              <code className="font-mono font-bold">staff</code>) and the{" "}
-              <code className="font-mono font-bold">ADMIN_PASSCODE</code> /{" "}
-              <code className="font-mono font-bold">STAFF_PASSCODE</code>{" "}
-              configured in <code className="font-mono">.env.local</code> and
-              deployed to your Neon Function.
+              {t.adminPage.loginHint}
             </p>
           </div>
         </div>
@@ -238,7 +258,7 @@ export default function AdminLoginView({
 
       <div className="mx-auto flex items-center gap-2 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
         <NuolLogo size="xs" />
-        <span>NUOL Dormitory Hub — Dong Dok Campus</span>
+        <span>{t.site.contact.footerBrand}</span>
       </div>
     </div>
   );

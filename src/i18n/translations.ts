@@ -252,7 +252,12 @@ export interface TranslationMessages {
     floorSummaryTitle: string;
     freeBedsMetric: string;
     freeRoomsMetric: string;
+    bedsFreeCount: string;
+    roomsFreeCount: string;
     registerBedBtn: string;
+    tabRegister: string;
+    tabRequests: string;
+    tabPush: string;
   };
   adminPage: {
     portalTitle: string;
@@ -261,6 +266,7 @@ export interface TranslationMessages {
     signOutBtn: string;
     loginTitle: string;
     loginSubtitle: string;
+    loginHint: string;
     usernameLabel: string;
     passcodeLabel: string;
     signInBtn: string;
@@ -288,6 +294,117 @@ export interface TranslationMessages {
     backendModeNeon: string;
     backendModeLocal: string;
   };
+  site: {
+    brandTitle: string;
+    brandSubtitle: string;
+    allSectionsCount: string;
+    scrollSyncBtn: string;
+    resumeScrollSyncTitle: string;
+    hidePanelsTitle: string;
+    showPanelsTitle: string;
+    lightMode: string;
+    darkMode: string;
+    navDrawerTitle: string;
+    languageLabel: string;
+    resumeScrollSync: string;
+    hero: {
+      badge: string;
+      titlePrimary: string;
+      titleAccent: string;
+      subtitle: string;
+      desc1: string;
+      desc2: string;
+      cta3d: string;
+      ctaFloors: string;
+      ctaRooms: string;
+      scrollHint: string;
+    };
+    about: {
+      badge: string;
+      locationTag: string;
+      title: string;
+      p1: string;
+      p2: string;
+      tags: [string, string, string];
+    };
+    dormitory3d: {
+      badge: string;
+      framePrefix: string;
+      title: string;
+      customFrameDesc: string;
+      scrubFrame: string;
+      syncedWithScroll: string;
+      sampleRoomTitle: string;
+    };
+    floors: {
+      badge: string;
+      floorPrefix: string;
+      allFilter: string;
+      availableFilter: string;
+      occupiedFilter: string;
+      roomDetailsLink: string;
+    };
+    rooms: {
+      badge: string;
+      roomsWithOpenBedsCount: string;
+      freeBadge: string;
+      specHeader: string;
+      viewIn3d: string;
+      interiorPhotos: string;
+      inquireBook: string;
+      supportTitle: string;
+      costLabel: string;
+      costValue: string;
+      eligibilityLabel: string;
+      eligibilityValue: string;
+      supportLabel: string;
+      supportValue: string;
+      bedStatusTitle: string;
+      roomsWithOpenBedsLabel: string;
+      occupiedFullLabel: string;
+      noneLabel: string;
+      sizeLabel: string;
+      capacityLabel: string;
+      furnishingsTitle: string;
+    };
+    gallery: {
+      badge: string;
+      title: string;
+      photoLabel: string;
+      zoomPhoto: string;
+      dimensionsLabel: string;
+      viewCutaway: string;
+      askBook: string;
+    };
+    facilities: {
+      badge: string;
+      title: string;
+    };
+    announcements: {
+      badge: string;
+      noticeSingular: string;
+      noticePlural: string;
+      allTab: string;
+      importantTab: string;
+      utilitiesTab: string;
+      communityTab: string;
+      readDetails: string;
+      closeBtn: string;
+    };
+    contact: {
+      badge: string;
+      campusTag: string;
+      title: string;
+      namePlaceholder: string;
+      contactPlaceholder: string;
+      messagePlaceholder: string;
+      validationError: string;
+      submitSuccess: string;
+      sendBtn: string;
+      footerBrand: string;
+      backToTop: string;
+    };
+  };
 }
 
 export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
@@ -296,36 +413,36 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
     shortCode: "KH",
     nav: {
       studentManagement: "គ្រប់គ្រងទិន្នន័យនិស្សិត",
-      studentPortal: "ចុះឈ្មោះនិស្សិត",
+      studentPortal: "ចុះឈ្មោះនិស្សិតអាហារូបករណ៍",
       adminPage: "ទំព័រ Admin",
-      home: "Home",
-      about: "About Me",
-      dormitory3d: "3D Dormitory",
-      floors: "Floors 1, 2 & 3",
-      rooms: "Room Info",
-      roomGallery: "Room Gallery",
-      facilities: "Facilities",
-      announcements: "Announcements",
-      contact: "Contact",
-      allSections: "All Sections",
+      home: "ទំព័រដើម",
+      about: "អំពីខ្ញុំ",
+      dormitory3d: "អន្តេវាសិកដ្ឋាន 3D",
+      floors: "ជាន់ទី ១–៣",
+      rooms: "ព័ត៌មានបន្ទប់",
+      roomGallery: "រូបភាពបន្ទប់",
+      facilities: "សេវាកម្ម និងសម្ភារៈ",
+      announcements: "សេចក្ដីជូនដំណឹង",
+      contact: "ទំនាក់ទំនង",
+      allSections: "គ្រប់ផ្នែក",
     },
     dashboard: {
-      badge: "ប្រព័ន្ធគ្រប់គ្រងអន្តេវាសិកដ្ឋាន • ដុងដុក",
+      badge: "អន្តេវាសិកដ្ឋាននិស្សិតអាហារូបករណ៍កម្ពុជា • ដុងដុក",
       title: "គ្រប់គ្រងទិន្នន័យនិស្សិត",
       subtitle:
         "គ្រប់គ្រងព័ត៌មាននិស្សិត កំណត់បន្ទប់ និងគ្រែស្នាក់នៅជាន់ទី ១–៣ ដោយភ្ជាប់ផ្ទាល់ជាមួយអគារ 3D",
       apiStatusLocal:
-        "រក្សាទុកក្នុងកម្មវិធី (Local Persistence) • ត្រៀមរួចរាល់សម្រាប់ ASP.NET Core C# & PostgreSQL",
+        "រក្សាទុកក្នុងកម្មវិធី (Local Persistence) • ទិន្នន័យសាកល្បង",
       demoDataBadge: "DEMO DATA",
       addStudentBtn: "បញ្ចូលទិន្នន័យនិស្សិត",
       resetDemoBtn: "ស្ដារទិន្នន័យសាកល្បង",
       clearDemoConfirmTitle: "ស្ដារទិន្នន័យសាកល្បងឡើងវិញ?",
       resetDemoConfirmText:
-        "សកម្មភាពនេះនឹងកំណត់បញ្ជីនិស្សិតទៅជាទិន្នន័យសាកល្បង (DEMO DATA) ដើមវិញ។",
+        "សកម្មភាពនេះនឹងកំណត់បញ្ជីនិស្សិតទៅជាទិន្នន័យសាកល្បងដើមវិញ។",
       confirmReset: "បាទ/ចាស ស្ដារឡើងវិញ",
       cancel: "បោះបង់",
-      viewSectionTitle: "បង្ហាញទិន្នន័យនិស្សិត",
-      roleLabel: "សិទ្ធិប្រើប្រាស់ (RBAC)",
+      viewSectionTitle: "បញ្ជីទិន្នន័យនិស្សិត",
+      roleLabel: "សិទ្ធិប្រើប្រាស់",
       privacyMaskOn: "លាក់ព័ត៌មានឯកជន",
       privacyMaskOff: "បង្ហាញព័ត៌មានពេញ",
       piiMaskedHint: "ព័ត៌មានផ្ទាល់ខ្លួនត្រូវបានការពារ (PII Protected)",
@@ -349,9 +466,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
           label: "បុគ្គលិក (Staff)",
           desc: "អាចបញ្ចូល កែប្រែ និងផ្ទេរបន្ទប់ (មិនអាចលុប)",
         },
+        leader: {
+          label: "ប្រធាននិស្សិត (Student Leader)",
+          desc: "ពិនិត្យសំណើនិស្សិត និងផ្ញើការជូនដំណឹងតាមសិទ្ធិ RBAC",
+        },
         viewer: {
           label: "អ្នកមើល (Viewer)",
-          desc: "មើលបានតែប៉ុណ្ណោះ • លាក់លេខទូរស័ព្ទ អ៊ីមែល និងថ្ងៃកំណើត",
+          desc: "សម្រាប់មើលប៉ុណ្ណោះ • លាក់លេខទូរស័ព្ទ អ៊ីមែល និងថ្ងៃខែឆ្នាំកំណើត",
         },
       },
     },
@@ -383,10 +504,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       deleteBtn: "លុប",
       emptyTitle: "មិនមានទិន្នន័យនិស្សិតត្រូវនឹងការស្វែងរកទេ",
       emptySubtitle:
-        "សូមសាកល្បងប្តូរពាក្យស្វែងរក តម្រង ឬបន្ថែមទិន្នន័យនិស្សិតថ្មី។",
+        "សូមសាកល្បងប្ដូរពាក្យស្វែងរក តម្រង ឬបន្ថែមទិន្នន័យនិស្សិតថ្មី។",
       addFirstBtn: "បញ្ចូលទិន្នន័យនិស្សិតថ្មី",
       pageOf: "ទំព័រ {page} នៃ {totalPages}",
-      rowsPerPage: "ជួរក្នុង ១ ទំព័រ",
+      rowsPerPage: "ចំនួនជួរក្នុង ១ ទំព័រ",
       prev: "មុន",
       next: "បន្ទាប់",
     },
@@ -405,7 +526,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       gender: "ភេទ",
       dateOfBirth: "ថ្ងៃខែឆ្នាំកំណើត",
       nationality: "សញ្ជាតិ",
-      nationalityPlaceholder: "ឧ. ខ្មែរ / ឡាវ",
+      nationalityPlaceholder: "ឧ. ខ្មែរ (Cambodian)",
       phoneNumber: "លេខទូរស័ព្ទ",
       phonePlaceholder: "+856 20 5550 1234",
       email: "អ៊ីមែល",
@@ -413,7 +534,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       profilePhoto: "រូបថតនិស្សិត",
       uploadPhoto: "ជ្រើសរើសរូបថត",
       removePhoto: "ដករូបចេញ",
-      photoHint: "PNG/JPG រហូតដល់ 2MB",
+      photoHint: "JPG, PNG, WEBP រហូតដល់ 2MB",
       university: "សាកលវិទ្យាល័យ",
       universityPlaceholder: "National University of Laos (NUOL)",
       faculty: "មហាវិទ្យាល័យ",
@@ -433,7 +554,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       bedFreeTag: "ទំនេរ",
       bedCurrentTag: "គ្រែបច្ចុប្បន្ន",
       roomCapacityInfo: "ចំណុះបន្ទប់៖ {occupied}/{capacity} គ្រែ",
-      roomFullWarning: "បន្ទប់នេះពេញហើយ! សូមជ្រើសរើសបន្ទប់ផ្សេង ឬប្តូរស្ថានភាព។",
+      roomFullWarning: "បន្ទប់នេះពេញហើយ! សូមជ្រើសរើសបន្ទប់ផ្សេង ឬប្ដូរស្ថានភាព។",
       checkInDate: "ថ្ងៃចូលស្នាក់នៅ",
       expectedCheckOutDate: "ថ្ងៃរំពឹងចាកចេញ",
       accommodationStatus: "ស្ថានភាពស្នាក់នៅ",
@@ -462,14 +583,14 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
         "តើអ្នកពិតជាចង់លុបទិន្នន័យនិស្សិតនេះមែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។",
       studentSummaryLabel: "និស្សិតដែលត្រូវលុប",
       roomReleaseNote:
-        "គ្រែស្នាក់នៅក្នុងបន្ទប់ {room} (គ្រែ {bed}) នឹងត្រូវដោះលែងឱ្យទំនេរវិញភ្លាមៗ។",
+        "គ្រែស្នាក់នៅក្នុងបន្ទប់ {room} (គ្រែ {bed}) នឹងបើកឱ្យទំនេរវិញភ្លាមៗ។",
       confirmBtn: "បញ្ជាក់ការលុប",
       deletingBtn: "កំពុងលុប...",
       cancelBtn: "បោះបង់",
     },
     transferModal: {
       title: "ផ្ទេរបន្ទប់ និងគ្រែស្នាក់នៅ",
-      subtitle: "ផ្លាស់ប្តូរជាន់ បន្ទប់ ឬគ្រែរបស់និស្សិតដោយរក្សាចំណុះបន្ទប់ត្រឹមត្រូវ",
+      subtitle: "ផ្លាស់ប្ដូរជាន់ បន្ទប់ ឬគ្រែរបស់និស្សិតដោយពិនិត្យចំណុះបន្ទប់ឱ្យបានត្រឹមត្រូវ",
       currentAssignment: "ទីតាំងស្នាក់នៅបច្ចុប្បន្ន",
       targetAssignment: "ទីតាំងស្នាក់នៅថ្មី",
       reasonLabel: "មូលហេតុនៃការផ្ទេរ (ស្រេចចិត្ត)",
@@ -482,7 +603,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       occupiedBy: "និស្សិតកំពុងស្នាក់នៅក្នុងបន្ទប់នេះ",
       noOccupants: "បន្ទប់នេះទំនេរទាំងស្រុង និងត្រៀមសម្រាប់ការចាត់ចែងថ្មី។",
       freeBedsLabel: "គ្រែទំនេរ {free}/{capacity}",
-      assignHereBtn: "ចាត់ចែងនិស្សិតចូលបន្ទប់នេះ",
+      assignHereBtn: "ចាត់ចែងនិស្សិតចូលគ្រែនេះ",
       transferOccupantBtn: "ផ្ទេរ",
       viewStudentBtn: "ប្រវត្តិរូប",
       inspectRoomBtn: "ព័ត៌មាននិស្សិតក្នុងបន្ទប់",
@@ -494,7 +615,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       roomStatusFree: "ទំនេរ",
       roomStatusPartial: "នៅមានគ្រែ",
       roomStatusFull: "ពេញ",
-      roomStatusShared: "រួម",
+      roomStatusShared: "បន្ទប់រួម",
     },
     enums: {
       gender: {
@@ -504,7 +625,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       },
       scholarship: {
         full: "អាហារូបករណ៍ពេញលេញ",
-        partial: "អាហារូបករណ៍ដោយផ្នែក",
+        partial: "អាហារូបករណ៍មួយផ្នែក",
         self_funded: "បង់ថ្លៃដោយខ្លួនឯង",
       },
       status: {
@@ -523,13 +644,13 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       checkoutAfterCheckin: "ថ្ងៃរំពឹងចាកចេញត្រូវតែក្រោយថ្ងៃចូលស្នាក់នៅ",
       duplicateStudentId: "លេខសម្គាល់និស្សិតនេះមានរួចហើយ",
       invalidRoomForFloor: "លេខបន្ទប់មិនត្រូវនឹងជាន់ដែលបានជ្រើសរើសទេ",
-      commonRoomNotAllowed: "បន្ទប់រួម/ការិយាល័យមិនអាចចាត់ចែងនិស្សិតបានទេ",
+      commonRoomNotAllowed: "មិនអាចចាត់ចែងនិស្សិតចូលបន្ទប់រួម/ការិយាល័យបានទេ",
       bedExceedsCapacity: "លេខគ្រែលើសពីចំណុះអតិបរមានៃបន្ទប់នេះ",
       bedAlreadyOccupied: "គ្រែនេះមាននិស្សិតផ្សេងកំពុងស្នាក់នៅរួចហើយ",
       roomCapacityOverflow: "បន្ទប់នេះពេញចំណុះហើយ មិនអាចបន្ថែមនិស្សិតបានទៀតទេ",
       photoTooLarge: "រូបថតត្រូវមានទំហំតូចជាង 2MB",
       photoInvalidType: "សូមជ្រើសរើសឯកសាររូបភាព (JPG, PNG, WEBP)",
-      unauthorized: "អ្នកមិនមានសិទ្ធិអនុវត្តសកម្មភាពនេះទេ (RBAC)",
+      unauthorized: "អ្នកមិនមានសិទ្ធិអនុវត្តសកម្មភាពនេះទេ",
     },
     notifications: {
       createSuccessTitle: "បញ្ចូលបានជោគជ័យ",
@@ -537,26 +658,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       updateSuccessTitle: "កែប្រែបានជោគជ័យ",
       updateSuccessMsg: "បានធ្វើបច្ចុប្បន្នភាពទិន្នន័យរបស់ {name} រួចរាល់។",
       deleteSuccessTitle: "លុបបានជោគជ័យ",
-      deleteSuccessMsg: "បានលុបទិន្នន័យរបស់ {name} និងដោះលែងបន្ទប់ {room} រួចរាល់។",
+      deleteSuccessMsg: "បានលុបទិន្នន័យរបស់ {name} និងធ្វើឱ្យបន្ទប់ {room} ទំនេរវិញរួចរាល់។",
       transferSuccessTitle: "ផ្ទេរបន្ទប់បានជោគជ័យ",
       transferSuccessMsg: "បានផ្ទេរ {name} ទៅបន្ទប់ {room} (គ្រែ {bed}) រួចរាល់។",
       resetSuccessTitle: "ស្ដារទិន្នន័យជោគជ័យ",
-      resetSuccessMsg: "បានស្ដារទិន្នន័យសាកល្បង (DEMO DATA) ដើមឡើងវិញ។",
+      resetSuccessMsg: "បានស្ដារទិន្នន័យសាកល្បងដើមឡើងវិញ។",
       selfRegSuccessTitle: "បានផ្ញើព័ត៌មានចុះឈ្មោះជោគជ័យ",
       selfRegSuccessMsg: "ព័ត៌មានរបស់ {name} ត្រូវបានកត់ត្រាសម្រាប់បន្ទប់ {room} (គ្រែ {bed}) កំពុងរង់ចាំ Admin អនុម័ត។",
       approveSuccessTitle: "អនុម័តបានជោគជ័យ",
       approveSuccessMsg: "បានអនុម័តឱ្យ {name} ចូលស្នាក់នៅក្នុងបន្ទប់ {room} រួចរាល់។",
       rejectSuccessTitle: "បានបដិសេធសំណើ",
-      rejectSuccessMsg: "បានលុបសំណើរបស់ {name} និងដោះលែងគ្រែវិញរួចរាល់។",
+      rejectSuccessMsg: "បានលុបសំណើរបស់ {name} និងធ្វើឱ្យគ្រែទំនេរវិញរួចរាល់។",
       errorTitle: "មានបញ្ហាកើតឡើង",
     },
     studentPortal: {
-      badge: "ច្រកចុះឈ្មោះសម្រាប់និស្សិត (User Portal)",
+      badge: "ច្រកចុះឈ្មោះនិស្សិតអាហារូបករណ៍កម្ពុជា",
       title: "បំពេញព័ត៌មាននិស្សិតដោយខ្លួនឯង",
       subtitle:
-        "និស្សិតអាចបំពេញព័ត៌មានផ្ទាល់ខ្លួន ការសិក្សា និងជ្រើសរើសជាន់ បន្ទប់ និងគ្រែទំនេរដោយខ្លួនឯង។ សំណើនឹងត្រូវផ្ញើទៅកាន់ Admin ដើម្បីត្រួតពិនិត្យ និងអនុម័ត។",
+        "និស្សិតអាហារូបករណ៍កម្ពុជាអាចបំពេញព័ត៌មានផ្ទាល់ខ្លួន ការសិក្សា និងស្នើសុំជាន់ បន្ទប់ និងគ្រែទំនេរដោយខ្លួនឯង (ស្នាក់នៅឥតគិតថ្លៃ ១០០%)។ សំណើនឹងត្រូវផ្ញើទៅកាន់ Admin ដើម្បីត្រួតពិនិត្យ និងអនុម័ត។",
       privacyBanner:
-        "សុវត្ថិភាពព័ត៌មាន៖ ទំព័រសម្រាប់ User មិនបង្ហាញទិន្នន័យឯកជនរបស់និស្សិតដទៃទេ។ ការគ្រប់គ្រងទិន្នន័យពេញលេញស្ថិតនៅលើទំព័រ Admin ដាច់ដោយឡែក។",
+        "ឯកជនភាព៖ ទំព័រនិស្សិតអន្តេវាសិកដ្ឋានមិនបង្ហាញទិន្នន័យឯកជនរបស់និស្សិតដទៃទេ។ ការគ្រប់គ្រងទិន្នន័យពេញលេញស្ថិតនៅលើទំព័រ Admin ដាច់ដោយឡែក។",
       openFormBtn: "បំពេញព័ត៌មានចុះឈ្មោះ",
       closeFormBtn: "បង្រួមទម្រង់",
       submitSelfRegBtn: "បញ្ជូនព័ត៌មានចុះឈ្មោះ",
@@ -565,27 +686,33 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
         "ស្ថានភាពត្រូវបានកំណត់ជា «រង់ចាំចូលស្នាក់នៅ» ដោយស្វ័យប្រវត្តិ រហូតដល់ Admin ត្រួតពិនិត្យរួចរាល់។",
       receiptTitle: "បានបញ្ជូនព័ត៌មាននិស្សិតដោយជោគជ័យ!",
       receiptSubtitle:
-        "គ្រែរបស់អ្នកត្រូវបានកក់ទុកបណ្ដោះអាសន្ន។ សូមរក្សាលេខសម្គាល់និស្សិតខាងក្រោមសម្រាប់ពិនិត្យជាមួយ Admin។",
+        "សំណើចាត់ចែងគ្រែរបស់អ្នកត្រូវបានកត់ត្រា។ សូមរក្សាលេខសម្គាល់និស្សិតខាងក្រោមសម្រាប់ផ្ទៀងផ្ទាត់ជាមួយអ្នកគ្រប់គ្រង (Admin) ឬប្រធាននិស្សិត។",
       registerAnotherBtn: "បំពេញព័ត៌មាននិស្សិតម្នាក់ទៀត",
       adminShortcutLabel: "សម្រាប់អ្នកគ្រប់គ្រងអន្តេវាសិកដ្ឋាន",
       openAdminPageBtn: "ចូលទៅទំព័រ Admin ដាច់ដោយឡែក",
-      floorSummaryTitle: "ភាពទំនេរនៃបន្ទប់ 3-Bed Suite បច្ចុប្បន្ន",
+      floorSummaryTitle: "ស្ថានភាពបន្ទប់ 3-Bed Suite ដែលនៅទំនេរ",
       freeBedsMetric: "គ្រែនៅទំនេរសរុប",
       freeRoomsMetric: "បន្ទប់នៅមានគ្រែទំនេរ",
-      registerBedBtn: "ចុះឈ្មោះចូលបន្ទប់នេះ",
+      bedsFreeCount: "{count} គ្រែទំនេរ",
+      roomsFreeCount: "{count} បន្ទប់ទំនេរ",
+      registerBedBtn: "ស្នើសុំបន្ទប់នេះ",
+      tabRegister: "ចុះឈ្មោះនិស្សិត",
+      tabRequests: "សំណើអន្តេវាសិកដ្ឋាន និងតាមដាន",
+      tabPush: "ការជូនដំណឹង Web Push",
     },
     adminPage: {
-      portalTitle: "មជ្ឈមណ្ឌលគ្រប់គ្រង Admin (Admin Portal)",
-      portalSubtitle: "ទំព័រដាច់ដោយឡែកពី Users សម្រាប់គ្រប់គ្រងទិន្នន័យនិស្សិត និងអនុម័តបន្ទប់ស្នាក់នៅ",
-      backToUserSite: "ត្រឡប់ទៅគេហទំព័រ Users",
+      portalTitle: "មជ្ឈមណ្ឌលគ្រប់គ្រង (Admin Portal)",
+      portalSubtitle: "ទំព័រដាច់ដោយឡែកពីនិស្សិត សម្រាប់គ្រប់គ្រងទិន្នន័យនិស្សិតអាហារូបករណ៍ និងចាត់ចែងបន្ទប់ស្នាក់នៅ",
+      backToUserSite: "ត្រឡប់ទៅគេហទំព័រអន្តេវាសិកដ្ឋាន",
       signOutBtn: "ចាកចេញ",
       loginTitle: "ចូលប្រើប្រាស់ទំព័រ Admin",
       loginSubtitle:
-        "ទំព័រនេះត្រូវបានបំបែកដាច់ពីទំព័រ Users ទូទៅ ដើម្បីការពារព័ត៌មានផ្ទាល់ខ្លួនរបស់និស្សិត និងអនុញ្ញាតឱ្យគ្រប់គ្រងទិន្នន័យបានតែអ្នកមានសិទ្ធិប៉ុណ្ណោះ។",
-      usernameLabel: "ឈ្មោះអ្នកប្រើប្រាស់ (Username)",
-      passcodeLabel: "លេខកូដសម្ងាត់ (Passcode)",
+        "ទំព័រនេះត្រូវបានបំបែកដាច់ពីទំព័រនិស្សិត ដើម្បីការពារព័ត៌មានផ្ទាល់ខ្លួនរបស់និស្សិត និងអនុញ្ញាតឱ្យគ្រប់គ្រងទិន្នន័យបានតែអ្នកមានសិទ្ធិប៉ុណ្ណោះ។",
+      loginHint: "សូមចូលប្រើដោយប្រើគណនីអ្នកគ្រប់គ្រង (Admin) ឬបុគ្គលិក (Staff) ដែលមានសិទ្ធិអនុញ្ញាត។",
+      usernameLabel: "អ៊ីមែល Admin (Gmail)",
+      passcodeLabel: "ពាក្យសម្ងាត់ (Password)",
       signInBtn: "ចូលប្រើទំព័រ Admin",
-      invalidCredentials: "ឈ្មោះអ្នកប្រើប្រាស់ ឬលេខកូដសម្ងាត់មិនត្រឹមត្រូវទេ។",
+      invalidCredentials: "អ៊ីមែល (Gmail) ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។",
       demoAuthNote: "ការផ្ទៀងផ្ទាត់ Admin ដោយសុវត្ថិភាព (Server Env)",
       quickFillAdmin: "បំពេញ Admin Demo",
       quickFillStaff: "បំពេញ Staff Demo",
@@ -601,15 +728,127 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       rejectBtn: "បដិសេធ",
       roomMatrixTitle: "តារាងគ្រប់គ្រងបន្ទប់ និងគ្រែទាំង ៣ ជាន់ (Rooms 101–320)",
       roomMatrixSubtitle: "ចុចលើបន្ទប់ណាមួយដើម្បីមើលនិស្សិតស្នាក់នៅ ផ្ទេរបន្ទប់ ឬបញ្ចូលនិស្សិតទៅគ្រែទំនេរ",
-      exportCsvBtn: "ទាញយកទិន្នន័យ CSV",
+      exportCsvBtn: "ទាញយកឯកសារ CSV",
       exportCsvDesc: "នាំចេញបញ្ជីនិស្សិតបច្ចុប្បន្នជាឯកសារ CSV សម្រាប់ Excel/PostgreSQL",
       backendNoteTitle: "ស្ថានភាព Backend & Database",
       backendNoteBody:
-        "បច្ចុប្បន្នប្រព័ន្ធរក្សាទុកទិន្នន័យក្នុង Browser LocalStorage (Demo/Local Persistence)។ កិច្ចសន្យា API ត្រូវបានរៀបចំរួចរាល់សម្រាប់ ASP.NET Core C# និង PostgreSQL នៅពេលតភ្ជាប់ Server ពិតប្រាកដ។",
+        "បច្ចុប្បន្នប្រព័ន្ធរក្សាទុកទិន្នន័យក្នុង Browser LocalStorage (ទិន្នន័យសាកល្បង) នៅពេលមិនទាន់តភ្ជាប់ Neon Functions API។",
       backendNoteBodyNeon:
         "ប្រព័ន្ធបានតភ្ជាប់ដោយផ្ទាល់ទៅកាន់ Neon Lakebase Postgres តាមរយៈ Neon Functions API។ ទិន្នន័យនិស្សិត ការកក់បន្ទប់/គ្រែ និងការផ្ទៀងផ្ទាត់ Admin ត្រូវបានរក្សាទុកក្នុង PostgreSQL ពិតប្រាកដ។",
       backendModeNeon: "Neon Lakebase Postgres (Live)",
       backendModeLocal: "Browser LocalStorage (Offline/Local)",
+    },
+    site: {
+      brandTitle: "NUOL DORMITORY HUB",
+      brandSubtitle: "មណ្ឌលដុងដុក • មគ្គុទ្ទេសក៍ 3D",
+      allSectionsCount: "គ្រប់ផ្នែក ({count})",
+      scrollSyncBtn: "ភ្ជាប់ Scroll 3D",
+      resumeScrollSyncTitle: "ត្រឡប់ទៅចលនា 3D តាម Scroll",
+      hidePanelsTitle: "លាក់ផ្ទាំងអក្សរ ដើម្បីមើលរូបភាព 3D ពេញ",
+      showPanelsTitle: "បង្ហាញផ្ទាំងអក្សរ",
+      lightMode: "ភ្លឺ",
+      darkMode: "ងងឹត",
+      navDrawerTitle: "ម៉ឺនុយអន្តេវាសិកដ្ឋាន ({count})",
+      languageLabel: "ភាសា",
+      resumeScrollSync: "ភ្ជាប់ 3D តាម Scroll ឡើងវិញ",
+      hero: {
+        badge: "អន្តេវាសិកដ្ឋាននិស្សិតអាហារូបករណ៍កម្ពុជា (NUOL)",
+        titlePrimary: "អន្តេវាសិកដ្ឋាន",
+        titleAccent: "និស្សិតអាហារូបករណ៍កម្ពុជា",
+        subtitle: "សាកលវិទ្យាល័យជាតិឡាវ — មណ្ឌលដុងដុក (ស្នាក់នៅឥតគិតថ្លៃ ១០០%)",
+        desc1: "អគារស្នាក់នៅ ៣ ជាន់សម្រាប់តែនិស្សិតអាហារូបករណ៍កម្ពុជា ដែលមានសិទ្ធិស្នាក់នៅដោយឥតគិតថ្លៃនៅមណ្ឌលដុងដុក។",
+        desc2: "រំកិលចុះក្រោមដើម្បីពិនិត្យបន្ទប់ 3D ចាត់ចែងបន្ទប់ ស្នើសុំជំនួយ និងតាមដានសេចក្ដីជូនដំណឹង។",
+        cta3d: "មើលអគារ 3D",
+        ctaFloors: "ជាន់ទី ១–៣",
+        ctaRooms: "បន្ទប់ស្នាក់នៅ",
+        scrollHint: "រំកិលចុះក្រោមដើម្បីស្វែងយល់",
+      },
+      about: {
+        badge: "អំពីអគារស្នាក់នៅ",
+        locationTag: "បន្ទប់ 201 • ជាន់ទី ២",
+        title: "អន្តេវាសិកដ្ឋាននិស្សិតអាហារូបករណ៍កម្ពុជា",
+        p1: "សូមស្វាគមន៍មកកាន់អន្តេវាសិកដ្ឋាននិស្សិតអាហារូបករណ៍កម្ពុជានៅមណ្ឌលដុងដុក (NUOL) ដែលផ្តល់ការស្នាក់នៅឥតគិតថ្លៃ ១០០%។",
+        p2: "គេហទំព័រនេះជួយនិស្សិតអាហារូបករណ៍ និងប្រធាននិស្សិតក្នុងការចុះឈ្មោះ ចាត់ចែងបន្ទប់/គ្រែ ស្នើសុំជំនួយ និងទទួលការជូនដំណឹង។",
+        tags: ["ស្នាក់នៅឥតគិតថ្លៃ ១០០%", "ប្រធាននិស្សិត & ជំនួយនិស្សិត", "អ៊ីនធឺណិត Fiber គ្រប់ជាន់"],
+      },
+      dormitory3d: {
+        badge: "អន្តេវាសិកដ្ឋាន 3D",
+        framePrefix: "រូបភាព",
+        title: "ជ្រើសរើសមុំកាមេរ៉ា 3D",
+        customFrameDesc: "កំពុងមើលរូបភាពទី {frame} ក្នុងចំណោម {total}",
+        scrubFrame: "រំកិលមើលរូបភាព",
+        syncedWithScroll: "ភ្ជាប់តាម Scroll",
+        sampleRoomTitle: "បន្ទប់ 205 (គំរូ 3D)",
+      },
+      floors: {
+        badge: "ស្វែងយល់ជាន់ទី ១, ២ និង ៣",
+        floorPrefix: "ជាន់ទី",
+        allFilter: "ទាំងអស់",
+        availableFilter: "នៅមានគ្រែ",
+        occupiedFilter: "ពេញ",
+        roomDetailsLink: "ព័ត៌មានបន្ទប់ ↓",
+      },
+      rooms: {
+        badge: "ព័ត៌មានបន្ទប់",
+        roomsWithOpenBedsCount: "បន្ទប់មានគ្រែទំនេរ {count}",
+        freeBadge: "ឥតគិតថ្លៃ ១០០% • និស្សិតអាហារូបករណ៍កម្ពុជា",
+        specHeader: "ព័ត៌មានលម្អិតនៃការចាត់ចែងបន្ទប់",
+        viewIn3d: "មើលក្នុង 3D",
+        interiorPhotos: "រូបភាពខាងក្នុង ↓",
+        inquireBook: "ស្នើសុំចាត់ចែងបន្ទប់",
+        supportTitle: "ការស្នាក់នៅឥតគិតថ្លៃ និងជំនួយនិស្សិត",
+        costLabel: "ថ្លៃស្នាក់នៅ",
+        costValue: "ឥតគិតថ្លៃ ១០០% (មិនគិតថ្លៃជួល ឬប្រាក់កក់)",
+        eligibilityLabel: "សម្រាប់",
+        eligibilityValue: "និស្សិតអាហារូបករណ៍កម្ពុជាដែលមានសិទ្ធិស្នាក់នៅ",
+        supportLabel: "ការគាំទ្រ",
+        supportValue: "ប្រធាននិស្សិត និងផ្នែកជំនួយនិស្សិត (បន្ទប់ 101)",
+        bedStatusTitle: "ស្ថានភាពគ្រែ និងលេខបន្ទប់",
+        roomsWithOpenBedsLabel: "បន្ទប់មានគ្រែទំនេរ",
+        occupiedFullLabel: "បន្ទប់ពេញ",
+        noneLabel: "គ្មាន",
+        sizeLabel: "ទំហំ",
+        capacityLabel: "ចំណុះ",
+        furnishingsTitle: "សម្ភារៈក្នុងបន្ទប់",
+      },
+      gallery: {
+        badge: "រូបភាពខាងក្នុងបន្ទប់",
+        title: "ទិដ្ឋភាពខាងក្នុងបន្ទប់ — រូបភាពលម្អិត",
+        photoLabel: "រូបភាព",
+        zoomPhoto: "ពង្រីករូបភាព",
+        dimensionsLabel: "ទំហំ",
+        viewCutaway: "មើលបន្ទប់ 3D ពេញ",
+        askBook: "សាកសួរ / ស្នើសុំបន្ទប់",
+      },
+      facilities: {
+        badge: "សេវាកម្ម និងសម្ភារៈ",
+        title: "សេវាកម្ម និងសម្ភារៈអន្តេវាសិកដ្ឋាន",
+      },
+      announcements: {
+        badge: "សេចក្ដីជូនដំណឹង",
+        noticeSingular: "១ សេចក្ដីជូនដំណឹង",
+        noticePlural: "{count} សេចក្ដីជូនដំណឹង",
+        allTab: "ទាំងអស់",
+        importantTab: "សំខាន់",
+        utilitiesTab: "ទឹក-ភ្លើង & Wi-Fi",
+        communityTab: "សហគមន៍",
+        readDetails: "អានលម្អិត →",
+        closeBtn: "បិទ",
+      },
+      contact: {
+        badge: "ជំនួយនិស្សិត",
+        campusTag: "មណ្ឌលដុងដុក (NUOL)",
+        title: "ទាក់ទងប្រធាននិស្សិត និងផ្នែកជំនួយនិស្សិត",
+        namePlaceholder: "ឈ្មោះរបស់អ្នក (ឧ. ដារ៉ា)",
+        contactPlaceholder: "លេខទូរស័ព្ទ, @telegram ឬអ៊ីមែល",
+        messagePlaceholder: "សរសេរសំណួរអំពីបន្ទប់ ជាន់ ឬការស្នាក់នៅ...",
+        validationError: "សូមបញ្ចូលឈ្មោះ ព័ត៌មានទំនាក់ទំនង និងសាររបស់អ្នកមុនពេលផ្ញើ។",
+        submitSuccess:
+          "សូមអរគុណ {name}! សារសាកសួរអំពី «{topic}» ត្រូវបានកត់ត្រា។ សម្រាប់ការទាក់ទងបន្ទាន់ សូមហៅ +856 20 5550 2026 ឬទៅបន្ទប់ 101។",
+        sendBtn: "ផ្ញើសារ",
+        footerBrand: "NUOL DORMITORY HUB — មណ្ឌលដុងដុក",
+        backToTop: "ត្រឡប់ទៅខាងលើ ↑",
+      },
     },
   },
 
@@ -618,7 +857,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
     shortCode: "EN",
     nav: {
       studentManagement: "Student Management",
-      studentPortal: "Student Registration",
+      studentPortal: "Scholarship Student Registration",
       adminPage: "Admin Portal",
       home: "Home",
       about: "About Me",
@@ -632,22 +871,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       allSections: "All Sections",
     },
     dashboard: {
-      badge: "NUOL Dormitory Hub • Dong Dok Management",
+      badge: "Cambodian Scholarship Dormitory • Dong Dok",
       title: "Student Management Dashboard",
       subtitle:
         "Manage resident records, assign Floors 1–3 rooms and beds, and synchronize live occupancy with the 3D building.",
       apiStatusLocal:
-        "Local Browser Persistence • API Contract Ready (ASP.NET Core C# & PostgreSQL)",
+        "Local Browser Persistence • Offline Demo Mode",
       demoDataBadge: "DEMO DATA",
       addStudentBtn: "Add Student",
       resetDemoBtn: "Reset Demo Data",
       clearDemoConfirmTitle: "Reset Demo Data?",
       resetDemoConfirmText:
-        "This will restore the initial clearly labeled DEMO DATA student records.",
+        "This will restore the initial demo student records.",
       confirmReset: "Confirm Reset",
       cancel: "Cancel",
       viewSectionTitle: "Student Directory",
-      roleLabel: "Role Access (RBAC)",
+      roleLabel: "Role Access",
       privacyMaskOn: "Mask PII",
       privacyMaskOff: "Show Full PII",
       piiMaskedHint: "Personal student info is masked (PII Protected)",
@@ -670,6 +909,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
         staff: {
           label: "Dormitory Staff",
           desc: "Can Add, Edit, and Transfer Rooms (Delete restricted)",
+        },
+        leader: {
+          label: "Student Leader",
+          desc: "Reviews floor requests and sends targeted push per RBAC",
         },
         viewer: {
           label: "Guest Viewer",
@@ -726,7 +969,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       gender: "Gender",
       dateOfBirth: "Date of Birth",
       nationality: "Nationality",
-      nationalityPlaceholder: "e.g. Cambodian / Lao",
+      nationalityPlaceholder: "Cambodian",
       phoneNumber: "Phone Number",
       phonePlaceholder: "+856 20 5550 1234",
       email: "Email",
@@ -734,7 +977,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       profilePhoto: "Profile Photo",
       uploadPhoto: "Upload Photo",
       removePhoto: "Remove",
-      photoHint: "PNG/JPG up to 2MB",
+      photoHint: "JPG, PNG, WEBP up to 2MB",
       university: "University",
       universityPlaceholder: "National University of Laos (NUOL)",
       faculty: "Faculty",
@@ -850,7 +1093,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       roomCapacityOverflow: "Room capacity is full; cannot assign another student",
       photoTooLarge: "Photo must be smaller than 2MB",
       photoInvalidType: "Please upload an image file (JPG, PNG, WEBP)",
-      unauthorized: "You do not have permission for this action (RBAC)",
+      unauthorized: "You do not have permission to perform this action",
     },
     notifications: {
       createSuccessTitle: "Student Added",
@@ -872,41 +1115,47 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       errorTitle: "Action Failed",
     },
     studentPortal: {
-      badge: "Public Student Portal (Users)",
-      title: "Student Self-Registration Form",
+      badge: "Cambodian Scholarship Student Portal",
+      title: "Scholarship Student Registration",
       subtitle:
-        "Students can fill out their own personal, academic, and dormitory room/bed details directly. Submissions enter Pending Approval for Admin verification.",
+        "Eligible Cambodian scholarship students can submit their personal, academic, and room assignment details directly (100% free accommodation). Submissions enter Pending Approval for Admin verification.",
       privacyBanner:
-        "Privacy Notice: The public User page never exposes other students' personal data. Full records and management tools live exclusively on the separate Admin Page.",
+        "Privacy Notice: The resident portal never exposes other students' personal data. Full records and management tools live exclusively on the separate Admin Portal.",
       openFormBtn: "Fill Student Registration Form",
       closeFormBtn: "Collapse Form",
       submitSelfRegBtn: "Submit My Registration",
       pendingApprovalTag: "Pending Admin Approval",
       pendingApprovalNote:
-        "Self-submitted records automatically start as Pending Check-in until reviewed and approved by Dormitory Admin.",
+        "Self-submitted records automatically start as Pending Check-in until reviewed and approved by a Dormitory Admin.",
       receiptTitle: "Registration Submitted Successfully!",
       receiptSubtitle:
-        "Your selected bed is temporarily reserved. Keep your Student ID below for Admin verification.",
+        "Your room assignment request has been recorded. Keep your Student ID below for verification with Dormitory Admins or Student Leaders.",
       registerAnotherBtn: "Register Another Student",
-      adminShortcutLabel: "Dormitory Administrators",
-      openAdminPageBtn: "Open Separate Admin Page",
+      adminShortcutLabel: "Dormitory Administrators & Leaders",
+      openAdminPageBtn: "Open Admin Portal",
       floorSummaryTitle: "Live 3-Bed Suite Availability",
       freeBedsMetric: "Free Beds Available",
       freeRoomsMetric: "Rooms With Open Beds",
-      registerBedBtn: "Register for This Room",
+      bedsFreeCount: "{count} Free Beds",
+      roomsFreeCount: "{count} Free Rooms",
+      registerBedBtn: "Request This Room",
+      tabRegister: "Student Registration",
+      tabRequests: "Dormitory Requests & Tracking",
+      tabPush: "Web Push Alerts",
     },
     adminPage: {
       portalTitle: "Dormitory Admin Portal",
-      portalSubtitle: "Dedicated administrator workspace separated from public Users for student data & room management",
-      backToUserSite: "Back to User Site",
+      portalSubtitle: "Dedicated administrator workspace separated from the resident portal for scholarship student records & room assignment",
+      backToUserSite: "Back to Dormitory Portal",
       signOutBtn: "Sign Out",
       loginTitle: "Administrator Sign In",
       loginSubtitle:
-        "Separated from the public User view to protect student PII and restrict CRUD operations to authorized dormitory administrators.",
-      usernameLabel: "Username",
-      passcodeLabel: "Passcode",
-      signInBtn: "Enter Admin Page",
-      invalidCredentials: "Invalid administrator username or passcode.",
+        "Separated from the resident portal to protect student personal information and restrict management operations to authorized dormitory administrators.",
+      loginHint: "Sign in with your authorized administrator or staff credentials.",
+      usernameLabel: "Admin Gmail / Email",
+      passcodeLabel: "Password",
+      signInBtn: "Sign In to Admin Portal",
+      invalidCredentials: "Invalid administrator Gmail or password.",
       demoAuthNote: "Server-Verified Admin Credentials",
       quickFillAdmin: "Use Demo Admin",
       quickFillStaff: "Use Demo Staff",
@@ -926,11 +1175,123 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       exportCsvDesc: "Download current student records as a sanitized CSV file",
       backendNoteTitle: "Persistence & API Status",
       backendNoteBody:
-        "Currently persisted in browser LocalStorage (with DEMO DATA seed records). REST API contracts are ready for ASP.NET Core C# & PostgreSQL when connected.",
+        "Currently persisted in browser LocalStorage (demo seed records) when Neon Functions API is not connected.",
       backendNoteBodyNeon:
         "Connected live to Neon Lakebase Postgres via Neon Functions. All student records, room/bed occupancy, and admin sessions persist directly in PostgreSQL.",
       backendModeNeon: "Neon Lakebase Postgres (Live)",
       backendModeLocal: "Browser LocalStorage (Local)",
+    },
+    site: {
+      brandTitle: "NUOL DORMITORY HUB",
+      brandSubtitle: "DONG DOK CAMPUS • 3D GUIDE",
+      allSectionsCount: "All {count} Sections",
+      scrollSyncBtn: "Scroll Sync",
+      resumeScrollSyncTitle: "Resume scroll synchronization",
+      hidePanelsTitle: "Hide text panels to view full 3D scene",
+      showPanelsTitle: "Show text panels",
+      lightMode: "Light",
+      darkMode: "Dark",
+      navDrawerTitle: "NUOL Dormitory Navigation ({count})",
+      languageLabel: "Language",
+      resumeScrollSync: "Resume 3D Scroll Sync",
+      hero: {
+        badge: "CAMBODIAN SCHOLARSHIP DORMITORY — NUOL",
+        titlePrimary: "Cambodian Scholarship",
+        titleAccent: "Dormitory Hub",
+        subtitle: "National University of Laos — Dong Dok Campus (100% Free Accommodation)",
+        desc1: "Exclusively for eligible Cambodian scholarship students — 100% free 3-story residence with interactive 3D room guide at Dong Dok Campus.",
+        desc2: "Scroll smoothly to explore room assignments, dormitory requests, and student support.",
+        cta3d: "3D Dormitory",
+        ctaFloors: "Floors 1–3",
+        ctaRooms: "Rooms",
+        scrollHint: "Scroll down to explore",
+      },
+      about: {
+        badge: "About the Dormitory",
+        locationTag: "Room 201 • Floor 2",
+        title: "Cambodian Scholarship Students Residence",
+        p1: "Welcome to the dedicated dormitory for eligible Cambodian scholarship students at the National University of Laos (Dong Dok Campus), provided 100% free of charge.",
+        p2: "Use this portal for scholarship student registration, room assignment overview, dormitory requests, and support from Student Leaders.",
+        tags: ["100% Free Accommodation", "Student Leaders & Support", "Fiber Wi-Fi on All Floors"],
+      },
+      dormitory3d: {
+        badge: "3D Dormitory",
+        framePrefix: "Frame",
+        title: "Select 3D Camera View",
+        customFrameDesc: "Inspecting custom frame {frame} of {total}",
+        scrubFrame: "Scrub Frame",
+        syncedWithScroll: "Synced with Scroll",
+        sampleRoomTitle: "Room 205 (3D Model)",
+      },
+      floors: {
+        badge: "Explore Floors 1, 2 & 3",
+        floorPrefix: "Floor",
+        allFilter: "All",
+        availableFilter: "Available",
+        occupiedFilter: "Occupied",
+        roomDetailsLink: "Room Details ↓",
+      },
+      rooms: {
+        badge: "Room Info",
+        roomsWithOpenBedsCount: "{count} Rooms With Open Beds",
+        freeBadge: "100% Free • Cambodian Scholarship Students",
+        specHeader: "Room Assignment Specifications",
+        viewIn3d: "View in 3D",
+        interiorPhotos: "Interior Photos ↓",
+        inquireBook: "Request Room Assignment",
+        supportTitle: "Free Accommodation & Student Support",
+        costLabel: "Accommodation Cost",
+        costValue: "100% Free (No rent, room fees, or deposits)",
+        eligibilityLabel: "Residents",
+        eligibilityValue: "Exclusively for eligible Cambodian scholarship students",
+        supportLabel: "Support",
+        supportValue: "Student Leaders & Dormitory Support (Room 101)",
+        bedStatusTitle: "Bed Status & Room Numbers",
+        roomsWithOpenBedsLabel: "Rooms With Open Beds",
+        occupiedFullLabel: "Occupied / Full",
+        noneLabel: "None",
+        sizeLabel: "Size",
+        capacityLabel: "Capacity",
+        furnishingsTitle: "In-Room Furnishings",
+      },
+      gallery: {
+        badge: "Room Interior Gallery",
+        title: "Inside the Dormitory Room — Detailed Photo Tour",
+        photoLabel: "Photo",
+        zoomPhoto: "Zoom Photo",
+        dimensionsLabel: "Dimensions",
+        viewCutaway: "View Full 3D Cutaway",
+        askBook: "Ask / Request Room",
+      },
+      facilities: {
+        badge: "Facilities & Services",
+        title: "Dormitory Amenities",
+      },
+      announcements: {
+        badge: "Announcements",
+        noticeSingular: "1 notice",
+        noticePlural: "{count} notices",
+        allTab: "All",
+        importantTab: "Important",
+        utilitiesTab: "Utilities",
+        communityTab: "Community",
+        readDetails: "Read details →",
+        closeBtn: "Close",
+      },
+      contact: {
+        badge: "Student Support",
+        campusTag: "NUOL Dong Dok",
+        title: "Contact Student Leaders & Dormitory Support",
+        namePlaceholder: "Your name (e.g. Dara)",
+        contactPlaceholder: "Phone, @telegram, or email",
+        messagePlaceholder: "Write your question about rooms, floors, or campus life...",
+        validationError: "Please enter your name, phone, Telegram, or email, and a message before sending.",
+        submitSuccess:
+          "Thank you, {name}! Your preview inquiry about \"{topic}\" was received. For urgent room requests, please call +856 20 5550 2026 or visit Room 101.",
+        sendBtn: "Send Message",
+        footerBrand: "NUOL DORMITORY HUB — DONG DOK CAMPUS",
+        backToTop: "Back to Top ↑",
+      },
     },
   },
 
@@ -939,36 +1300,36 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
     shortCode: "LO",
     nav: {
       studentManagement: "ຈັດການຂໍ້ມູນນັກສຶກສາ",
-      studentPortal: "ລົງທະບຽນນັກສຶກສາ",
+      studentPortal: "ລົງທະບຽນນັກສຶກສາທຶນ",
       adminPage: "ໜ້າ Admin",
-      home: "Home",
-      about: "About Me",
-      dormitory3d: "3D Dormitory",
-      floors: "Floors 1, 2 & 3",
-      rooms: "Room Info",
-      roomGallery: "Room Gallery",
-      facilities: "Facilities",
-      announcements: "Announcements",
-      contact: "Contact",
-      allSections: "All Sections",
+      home: "ໜ້າຫຼັກ",
+      about: "ກ່ຽວກັບ",
+      dormitory3d: "ຫໍພັກ 3D",
+      floors: "ຊັ້ນ 1–3",
+      rooms: "ຂໍ້ມູນຫ້ອງ",
+      roomGallery: "ຮູບພາບຫ້ອງ",
+      facilities: "ສິ່ງອຳນວຍຄວາມສະດວກ",
+      announcements: "ແຈ້ງການ",
+      contact: "ຕິດຕໍ່",
+      allSections: "ທຸກພາກສ່ວນ",
     },
     dashboard: {
-      badge: "ລະບົບຄຸ້ມຄອງຫໍພັກ ມຊ • ວິທະຍາເຂດດົງໂດກ",
+      badge: "ຫໍພັກນັກສຶກສາທຶນກຳປູເຈຍ • ດົງໂດກ",
       title: "ຈັດການຂໍ້ມູນນັກສຶກສາ",
       subtitle:
         "ຄຸ້ມຄອງຂໍ້ມູນນັກສຶກສາ ຈັດສັນຫ້ອງ ແລະ ຕຽງນອນຊັ້ນ 1–3 ເຊື່ອມຕໍ່ໂດຍກົງກັບອາຄານ 3D",
       apiStatusLocal:
-        "ບັນທຶກໃນບຣາວເຊີ (Local) • ກຽມພ້ອມສຳລັບ ASP.NET Core C# & PostgreSQL",
+        "ບັນທຶກໃນບຣາວເຊີ (Local) • ໂໝດຂໍ້ມູນຕົວຢ່າງ",
       demoDataBadge: "DEMO DATA",
       addStudentBtn: "ເພີ່ມຂໍ້ມູນນັກສຶກສາ",
       resetDemoBtn: "ກູ້ຄືນຂໍ້ມູນຕົວຢ່າງ",
       clearDemoConfirmTitle: "ກູ້ຄືນຂໍ້ມູນຕົວຢ່າງ?",
       resetDemoConfirmText:
-        "ການດຳເນີນການນີ້ຈະກູ້ຄືນລາຍຊື່ນັກສຶກສາ DEMO DATA ເບື້ອງຕົ້ນ.",
+        "ການດຳເນີນການນີ້ຈະກູ້ຄືນລາຍຊື່ນັກສຶກສາຕົວຢ່າງເບື້ອງຕົ້ນ.",
       confirmReset: "ຢືນຢັນ",
       cancel: "ຍົກເລີກ",
       viewSectionTitle: "ຕາຕະລາງຂໍ້ມູນນັກສຶກສາ",
-      roleLabel: "ສິດການນຳໃຊ້ (RBAC)",
+      roleLabel: "ສິດການນຳໃຊ້",
       privacyMaskOn: "ເຊື່ອງຂໍ້ມູນສ່ວນຕົວ",
       privacyMaskOff: "ສະແດງຂໍ້ມູນເຕັມ",
       piiMaskedHint: "ຂໍ້ມູນສ່ວນຕົວຖືກປົກປ້ອງ (PII Protected)",
@@ -992,6 +1353,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
           label: "ພະນັກງານ (Staff)",
           desc: "ເພີ່ມ ແກ້ໄຂ ແລະ ຍ້າຍຫ້ອງໄດ້ (ລຶບບໍ່ໄດ້)",
         },
+        leader: {
+          label: "ຫົວໜ້ານັກສຶກສາ (Student Leader)",
+          desc: "ກວດສອບຄຳຮ້ອງ ແລະ ສົ່ງການແຈ້ງເຕືອນຕາມສິດ RBAC",
+        },
         viewer: {
           label: "ຜູ້ເຂົ້າຊົມ (Viewer)",
           desc: "ເບິ່ງຢ່າງດຽວ • ເຊື່ອງເບີໂທ ອີເມວ ແລະ ວັນເກີດ",
@@ -1013,7 +1378,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       studentName: "ຊື່ ແລະ ນາມສະກຸນ",
       academic: "ຂໍ້ມູນການສຶກສາ",
       dormAssignment: "ຫ້ອງ ແລະ ຕຽງ",
-      contact: "ຕິດຕໍ່",
+      contact: "ຂໍ້ມູນຕິດຕໍ່",
       dates: "ວັນທີພັກເຊົາ",
       status: "ສະຖານະ",
       actions: "ຈັດການ",
@@ -1024,11 +1389,11 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       editBtn: "ແກ້ໄຂ",
       transferBtn: "ຍ້າຍ",
       deleteBtn: "ລຶບ",
-      emptyTitle: "ບໍ່ພົບຂໍ້ມູນນັກສຶກສາທີ່ຕົງກັນ",
+      emptyTitle: "ບໍ່ພົບຂໍ້ມູນນັກສຶກສາທີ່ກົງກັນ",
       emptySubtitle: "ລອງປ່ຽນຄຳຄົ້ນຫາ, ລ້າງຕົວກອງ ຫຼື ເພີ່ມນັກສຶກສາໃໝ່.",
       addFirstBtn: "ເພີ່ມນັກສຶກສາໃໝ່",
       pageOf: "ໜ້າ {page} ຈາກ {totalPages}",
-      rowsPerPage: "ແຖວຕໍ່ໜ້າ",
+      rowsPerPage: "ຈຳນວນແຖວຕໍ່ໜ້າ",
       prev: "ກ່ອນໜ້າ",
       next: "ຕໍ່ໄປ",
     },
@@ -1047,7 +1412,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       gender: "ເພດ",
       dateOfBirth: "ວັນເດືອນປີເກີດ",
       nationality: "ສັນຊາດ",
-      nationalityPlaceholder: "ຕົວຢ່າງ ລາວ / ກຳປູເຈຍ",
+      nationalityPlaceholder: "ກຳປູເຈຍ (Cambodian)",
       phoneNumber: "ເບີໂທລະສັບ",
       phonePlaceholder: "+856 20 5550 1234",
       email: "ອີເມວ",
@@ -1055,7 +1420,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       profilePhoto: "ຮູບພາບນັກສຶກສາ",
       uploadPhoto: "ອັບໂຫຼດຮູບ",
       removePhoto: "ລຶບຮູບ",
-      photoHint: "PNG/JPG ບໍ່ເກີນ 2MB",
+      photoHint: "JPG, PNG, WEBP ບໍ່ເກີນ 2MB",
       university: "ມະຫາວິທະຍາໄລ",
       universityPlaceholder: "National University of Laos (NUOL)",
       faculty: "ຄະນະວິຊາ",
@@ -1075,7 +1440,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       bedFreeTag: "ວ່າງ",
       bedCurrentTag: "ຕຽງປັດຈຸບັນ",
       roomCapacityInfo: "ຄວາມຈຸຫ້ອງ: {occupied}/{capacity} ຕຽງ",
-      roomFullWarning: "ຫ້ອງນີ້ເຕັມແລ້ວ! ກະລຸນາເລືອກຫ້ອງອື່ນ.",
+      roomFullWarning: "ຫ້ອງນີ້ເຕັມແລ້ວ! ກະລຸນາເລືອກຫ້ອງອື່ນ ຫຼື ປ່ຽນສະຖານະ.",
       checkInDate: "ວັນທີເຂົ້າພັກ",
       expectedCheckOutDate: "ວັນທີຄາດວ່າຈະອອກ",
       accommodationStatus: "ສະຖານະການພັກເຊົາ",
@@ -1124,7 +1489,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       occupiedBy: "ນັກສຶກສາທີ່ພັກໃນຫ້ອງນີ້",
       noOccupants: "ຫ້ອງນີ້ວ່າງຢູ່ ແລະ ພ້ອມຈັດສັນ.",
       freeBedsLabel: "ຕຽງວ່າງ {free}/{capacity}",
-      assignHereBtn: "ຈັດສັນນັກສຶກສາເຂົ້າຫ້ອງນີ້",
+      assignHereBtn: "ຈັດສັນນັກສຶກສາເຂົ້າຕຽງນີ້",
       transferOccupantBtn: "ຍ້າຍ",
       viewStudentBtn: "ປະຫວັດ",
       inspectRoomBtn: "ຂໍ້ມູນຜູ້ພັກໃນຫ້ອງ",
@@ -1136,7 +1501,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       roomStatusFree: "ວ່າງ",
       roomStatusPartial: "ຍັງມີຕຽງ",
       roomStatusFull: "ເຕັມ",
-      roomStatusShared: "ສ່ວນລວມ",
+      roomStatusShared: "ຫ້ອງສ່ວນລວມ",
     },
     enums: {
       gender: {
@@ -1164,14 +1529,14 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       invalidDate: "ວັນທີບໍ່ຖືກຕ້ອງ",
       checkoutAfterCheckin: "ວັນທີຄາດວ່າຈະອອກຕ້ອງຫຼັງວັນທີເຂົ້າພັກ",
       duplicateStudentId: "ລະຫັດນັກສຶກສານີ້ມີຢູ່ແລ້ວ",
-      invalidRoomForFloor: "ເລກຫ້ອງບໍ່ຕົງກັບຊັ້ນທີ່ເລືອກ",
+      invalidRoomForFloor: "ເລກຫ້ອງບໍ່ກົງກັບຊັ້ນທີ່ເລືອກ",
       commonRoomNotAllowed: "ບໍ່ສາມາດຈັດສັນນັກສຶກສາເຂົ້າຫ້ອງສ່ວນລວມໄດ້",
       bedExceedsCapacity: "ເລກຕຽງເກີນຄວາມຈຸຂອງຫ້ອງນີ້",
       bedAlreadyOccupied: "ຕຽງນີ້ມີນັກສຶກສາພັກຢູ່ແລ້ວ",
       roomCapacityOverflow: "ຫ້ອງນີ້ເຕັມຄວາມຈຸແລ້ວ",
       photoTooLarge: "ຮູບພາບຕ້ອງນ້ອຍກວ່າ 2MB",
       photoInvalidType: "ກະລຸນາເລືອກໄຟລ໌ຮູບພາບ (JPG, PNG, WEBP)",
-      unauthorized: "ທ່ານບໍ່ມີສິດດຳເນີນການນີ້ (RBAC)",
+      unauthorized: "ທ່ານບໍ່ມີສິດດຳເນີນການນີ້",
     },
     notifications: {
       createSuccessTitle: "ເພີ່ມສຳເລັດ",
@@ -1193,12 +1558,12 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       errorTitle: "ເກີດຂໍ້ຜິດພາດ",
     },
     studentPortal: {
-      badge: "ຊ່ອງທາງລົງທະບຽນສຳລັບນັກສຶກສາ (User Portal)",
+      badge: "ຊ່ອງທາງລົງທະບຽນນັກສຶກສາທຶນກຳປູເຈຍ",
       title: "ປ້ອນຂໍ້ມູນນັກສຶກສາດ້ວຍຕົນເອງ",
       subtitle:
-        "ນັກສຶກສາສາມາດປ້ອນຂໍ້ມູນສ່ວນຕົວ, ການສຶກສາ ແລະ ເລືອກຊັ້ນ, ຫ້ອງ ແລະ ຕຽງວ່າງດ້ວຍຕົນເອງ. ຄຳຮ້ອງຈະຖືກສົ່ງໄປຫາ Admin ເພື່ອກວດສອບ.",
+        "ນັກສຶກສາທຶນກຳປູເຈຍທີ່ມີສິດສາມາດປ້ອນຂໍ້ມູນສ່ວນຕົວ, ການສຶກສາ ແລະ ຂໍຈັດສັນຊັ້ນ, ຫ້ອງ ແລະ ຕຽງວ່າງດ້ວຍຕົນເອງ (ພັກເຊົາຟຣີ 100%). ຄຳຮ້ອງຈະຖືກສົ່ງໄປຫາ Admin ເພື່ອກວດສອບ ແລະ ອະນຸມັດ.",
       privacyBanner:
-        "ຄວາມປອດໄພຂໍ້ມູນ: ໜ້າ User ສາທາລະນະຈະບໍ່ສະແດງຂໍ້ມູນສ່ວນຕົວຂອງນັກສຶກສາຄົນອື່ນ. ການຈັດການຂໍ້ມູນທັງໝົດຢູ່ໃນໜ້າ Admin ແຍກຕ່າງຫາກ.",
+        "ຄວາມປອດໄພຂໍ້ມູນ: ໜ້າຫໍພັກນັກສຶກສາຈະບໍ່ສະແດງຂໍ້ມູນສ່ວນຕົວຂອງນັກສຶກສາຄົນອື່ນ. ການຈັດການຂໍ້ມູນທັງໝົດຢູ່ໃນໜ້າ Admin ແຍກຕ່າງຫາກ.",
       openFormBtn: "ປ້ອນຂໍ້ມູນລົງທະບຽນ",
       closeFormBtn: "ຫຍໍ້ແບບຟອມ",
       submitSelfRegBtn: "ສົ່ງຂໍ້ມູນລົງທະບຽນ",
@@ -1207,27 +1572,33 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
         "ຂໍ້ມູນທີ່ສົ່ງດ້ວຍຕົນເອງຈະຖືກຕັ້ງເປັນ «ລໍຖ້າເຂົ້າພັກ» ໂດຍອັດຕະໂນມັດ ຈົນກວ່າ Admin ຈະອະນຸມັດ.",
       receiptTitle: "ສົ່ງຂໍ້ມູນລົງທະບຽນສຳເລັດ!",
       receiptSubtitle:
-        "ຕຽງຂອງທ່ານຖືກຈອງຊົ່ວຄາວແລ້ວ. ກະລຸນາເກັບລະຫັດນັກສຶກສາຂ້າງລຸ່ມໄວ້ຕິດຕໍ່ Admin.",
+        "ຄຳຮ້ອງຈັດສັນຕຽງຂອງທ່ານຖືກບັນທຶກແລ້ວ. ກະລຸນາເກັບລະຫັດນັກສຶກສາຂ້າງລຸ່ມໄວ້ຢັ້ງຢືນກັບ Admin ຫຼື ຫົວໜ້ານັກສຶກສາ.",
       registerAnotherBtn: "ລົງທະບຽນນັກສຶກສາຄົນອື່ນ",
       adminShortcutLabel: "ສຳລັບຜູ້ດູແລຫໍພັກ",
       openAdminPageBtn: "ເຂົ້າໄປໜ້າ Admin ແຍກຕ່າງຫາກ",
       floorSummaryTitle: "ສະຖານະຫ້ອງ 3-Bed Suite ທີ່ຍັງວ່າງ",
       freeBedsMetric: "ຕຽງວ່າງທັງໝົດ",
       freeRoomsMetric: "ຫ້ອງທີ່ຍັງມີຕຽງວ່າງ",
-      registerBedBtn: "ລົງທະບຽນເຂົ້າຫ້ອງນີ້",
+      bedsFreeCount: "{count} ຕຽງວ່າງ",
+      roomsFreeCount: "{count} ຫ້ອງວ່າງ",
+      registerBedBtn: "ຂໍຈັດສັນຫ້ອງນີ້",
+      tabRegister: "ລົງທະບຽນນັກສຶກສາ",
+      tabRequests: "ຄຳຮ້ອງຫໍພັກ & ຕິດຕາມ",
+      tabPush: "ແຈ້ງເຕືອນ Web Push",
     },
     adminPage: {
-      portalTitle: "ສູນຈັດການຂໍ້ມູນ Admin (Admin Portal)",
-      portalSubtitle: "ໜ້າແຍກຕ່າງຫາກຈາກ Users ສຳລັບຈັດການຂໍ້ມູນນັກສຶກສາ ແລະ ອະນຸມັດຫ້ອງພັກ",
-      backToUserSite: "ກັບໄປໜ້າ Users",
+      portalTitle: "ສູນຈັດການຂໍ້ມູນ (Admin Portal)",
+      portalSubtitle: "ໜ້າແຍກຕ່າງຫາກຈາກນັກສຶກສາ ສຳລັບຈັດການຂໍ້ມູນນັກສຶກສາທຶນ ແລະ ຈັດສັນຫ້ອງພັກ",
+      backToUserSite: "ກັບໄປໜ້າຫຼັກຫໍພັກ",
       signOutBtn: "ອອກຈາກລະບົບ",
       loginTitle: "ເຂົ້າສູ່ລະບົບໜ້າ Admin",
       loginSubtitle:
-        "ໜ້ານີ້ແຍກອອກຈາກໜ້າ Users ເພື່ອປົກປ້ອງຂໍ້ມູນສ່ວນຕົວນັກສຶກສາ ແລະ ຈຳກັດສິດການແກ້ໄຂໃຫ້ສະເພາະຜູ້ດູແລ.",
-      usernameLabel: "ຊື່ຜູ້ໃຊ້ (Username)",
-      passcodeLabel: "ລະຫັດຜ່ານ (Passcode)",
+        "ໜ້ານີ້ແຍກອອກຈາກໜ້ານັກສຶກສາ ເພື່ອປົກປ້ອງຂໍ້ມູນສ່ວນຕົວນັກສຶກສາ ແລະ ຈຳກັດສິດການແກ້ໄຂໃຫ້ສະເພາະຜູ້ດູແລ.",
+      loginHint: "ກະລຸນາເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີຜູ້ດູແລລະບົບ (Admin) ຫຼື ພະນັກງານ (Staff) ທີ່ໄດ້ຮັບອະນຸຍາດ.",
+      usernameLabel: "ອີເມວ Admin (Gmail)",
+      passcodeLabel: "ລະຫັດຜ່ານ (Password)",
       signInBtn: "ເຂົ້າໜ້າ Admin",
-      invalidCredentials: "ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ.",
+      invalidCredentials: "ອີເມວ (Gmail) ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ.",
       demoAuthNote: "ການຢັ້ງຢືນ Admin ຜ່ານ Server Env",
       quickFillAdmin: "ໃຊ້ Demo Admin",
       quickFillStaff: "ໃຊ້ Demo Staff",
@@ -1247,11 +1618,123 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationMessages> = {
       exportCsvDesc: "ສົ່ງອອກລາຍຊື່ນັກສຶກສາເປັນໄຟລ໌ CSV",
       backendNoteTitle: "ສະຖານະ Persistence & API",
       backendNoteBody:
-        "ປະຈຸບັນບັນທຶກໃນ Browser LocalStorage (Demo Data). ໂຄງສ້າງ API ກຽມພ້ອມສຳລັບ ASP.NET Core C# & PostgreSQL.",
+        "ປັດຈຸບັນບັນທຶກໃນ Browser LocalStorage (ຂໍ້ມູນຕົວຢ່າງ) ເມື່ອຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່ Neon Functions API.",
       backendNoteBodyNeon:
         "ເຊື່ອມຕໍ່ໂດຍກົງກັບ Neon Lakebase Postgres ຜ່ານ Neon Functions API. ຂໍ້ມູນນັກສຶກສາ ແລະ ສະຖານະຫ້ອງ/ຕຽງຖືກບັນທຶກໃນ PostgreSQL ຈິງ.",
       backendModeNeon: "Neon Lakebase Postgres (Live)",
       backendModeLocal: "Browser LocalStorage (Local)",
+    },
+    site: {
+      brandTitle: "NUOL DORMITORY HUB",
+      brandSubtitle: "ວິທະຍາເຂດດົງໂດກ • ຄູ່ມື 3D",
+      allSectionsCount: "ທຸກພາກສ່ວນ ({count})",
+      scrollSyncBtn: "ເຊື່ອມ Scroll 3D",
+      resumeScrollSyncTitle: "ກັບໄປການໝຸນຕາມ Scroll",
+      hidePanelsTitle: "ເຊື່ອງແຜງຂໍ້ຄວາມເພື່ອເບິ່ງພາບ 3D ເຕັມ",
+      showPanelsTitle: "ສະແດງແຜງຂໍ້ຄວາມ",
+      lightMode: "ແຈ້ງ",
+      darkMode: "ມືດ",
+      navDrawerTitle: "ເມນູຫໍພັກ ມຊ ({count})",
+      languageLabel: "ພາສາ",
+      resumeScrollSync: "ເປີດການເຊື່ອມ 3D ຕາມ Scroll",
+      hero: {
+        badge: "ຫໍພັກນັກສຶກສາທຶນກຳປູເຈຍ (ມຊ)",
+        titlePrimary: "ຫໍພັກນັກສຶກສາທຶນ",
+        titleAccent: "ກຳປູເຈຍ (ມຊ)",
+        subtitle: "ມະຫາວິທະຍາໄລແຫ່ງຊາດ — ວິທະຍາເຂດດົງໂດກ (ພັກເຊົາຟຣີ 100%)",
+        desc1: "ອາຄານຫໍພັກ 3 ຊັ້ນສະເພາະນັກສຶກສາທຶນກຳປູເຈຍທີ່ມີສິດພັກເຊົາຟຣີ 100% ທີ່ວິທະຍາເຂດດົງໂດກ.",
+        desc2: "ເລື່ອນລົງເພື່ອກວດສອບການຈັດສັນຫ້ອງ 3D, ສົ່ງຄຳຮ້ອງຫໍພັກ ແລະ ຕິດຕໍ່ໜ່ວຍງານຊ່ວຍເຫຼືອນັກສຶກສາ.",
+        cta3d: "ຫໍພັກ 3D",
+        ctaFloors: "ຊັ້ນ 1–3",
+        ctaRooms: "ຂໍ້ມູນຫ້ອງ",
+        scrollHint: "ເລື່ອນລົງເພື່ອສຳຫຼວດ",
+      },
+      about: {
+        badge: "ກ່ຽວກັບຫໍພັກ",
+        locationTag: "ຫ້ອງ 201 • ຊັ້ນ 2",
+        title: "ຫໍພັກນັກສຶກສາທຶນກຳປູເຈຍ",
+        p1: "ຍິນດີຕ້ອນຮັບສູ່ຫໍພັກສະເພາະນັກສຶກສາທຶນກຳປູເຈຍ ທີ່ມະຫາວິທະຍາໄລແຫ່ງຊາດ (ດົງໂດກ) ເຊິ່ງໃຫ້ພັກເຊົາຟຣີ 100%.",
+        p2: "ນຳໃຊ້ລະບົບນີ້ສຳລັບການລົງທະບຽນນັກສຶກສາທຶນ, ການຈັດສັນຫ້ອງ/ຕຽງ, ຄຳຮ້ອງຫໍພັກ ແລະ ການຊ່ວຍເຫຼືອຈາກຫົວໜ້ານັກສຶກສາ.",
+        tags: ["ພັກເຊົາຟຣີ 100%", "ຫົວໜ້ານັກສຶກສາ & ການຊ່ວຍເຫຼືອ", "Wi-Fi Fiber ທຸກຊັ້ນ"],
+      },
+      dormitory3d: {
+        badge: "ຫໍພັກ 3D",
+        framePrefix: "ພາບທີ",
+        title: "ເລືອກມຸມກ້ອງ 3D",
+        customFrameDesc: "ກຳລັງເບິ່ງພາບທີ {frame} ຈາກ {total}",
+        scrubFrame: "ເລື່ອນເບິ່ງພາບ",
+        syncedWithScroll: "ເຊື່ອມຕາມ Scroll",
+        sampleRoomTitle: "ຫ້ອງ 205 (ຕົວຢ່າງ 3D)",
+      },
+      floors: {
+        badge: "ສຳຫຼວດຊັ້ນ 1, 2 ແລະ 3",
+        floorPrefix: "ຊັ້ນ",
+        allFilter: "ທັງໝົດ",
+        availableFilter: "ຍັງມີຕຽງວ່າງ",
+        occupiedFilter: "ເຕັມ",
+        roomDetailsLink: "ລາຍລະອຽດຫ້ອງ ↓",
+      },
+      rooms: {
+        badge: "ຂໍ້ມູນຫ້ອງ",
+        roomsWithOpenBedsCount: "ຫ້ອງທີ່ມີຕຽງວ່າງ {count} ຫ້ອງ",
+        freeBadge: "ຟຣີ 100% • ນັກສຶກສາທຶນກຳປູເຈຍ",
+        specHeader: "ລາຍລະອຽດການຈັດສັນຫ້ອງ",
+        viewIn3d: "ເບິ່ງໃນ 3D",
+        interiorPhotos: "ຮູບພາບພາຍໃນ ↓",
+        inquireBook: "ຂໍຈັດສັນຫ້ອງ",
+        supportTitle: "ການພັກເຊົາຟຣີ & ການຊ່ວຍເຫຼືອນັກສຶກສາ",
+        costLabel: "ຄ່າພັກເຊົາ",
+        costValue: "ຟຣີ 100% (ບໍ່ມີຄ່າເຊົ່າ ຫຼື ເງິນມັດຈຳ)",
+        eligibilityLabel: "ຜູ້ພັກເຊົາ",
+        eligibilityValue: "ສະເພາະນັກສຶກສາທຶນກຳປູເຈຍທີ່ມີສິດ",
+        supportLabel: "ການຊ່ວຍເຫຼືອ",
+        supportValue: "ຫົວໜ້ານັກສຶກສາ & ໜ່ວຍງານຊ່ວຍເຫຼືອ (ຫ້ອງ 101)",
+        bedStatusTitle: "ສະຖານະຕຽງ ແລະ ເລກຫ້ອງ",
+        roomsWithOpenBedsLabel: "ຫ້ອງທີ່ມີຕຽງວ່າງ",
+        occupiedFullLabel: "ຫ້ອງເຕັມ",
+        noneLabel: "ບໍ່ມີ",
+        sizeLabel: "ຂະໜາດ",
+        capacityLabel: "ຄວາມຈຸ",
+        furnishingsTitle: "ເຄື່ອງໃຊ້ພາຍໃນຫ້ອງ",
+      },
+      gallery: {
+        badge: "ຮູບພາບພາຍໃນຫ້ອງ",
+        title: "ພາຍໃນຫ້ອງພັກ — ທັດສະນະສຶກສາລະອຽດ",
+        photoLabel: "ຮູບທີ",
+        zoomPhoto: "ຂະຫຍາຍຮູບ",
+        dimensionsLabel: "ຂະໜາດ",
+        viewCutaway: "ເບິ່ງຫ້ອງ 3D ເຕັມ",
+        askBook: "ສອບຖາມ / ຂໍຈັດສັນຫ້ອງ",
+      },
+      facilities: {
+        badge: "ສິ່ງອຳນວຍຄວາມສະດວກ",
+        title: "ບໍລິການ ແລະ ສິ່ງອຳນວຍຄວາມສະດວກ",
+      },
+      announcements: {
+        badge: "ແຈ້ງການ",
+        noticeSingular: "1 ແຈ້ງການ",
+        noticePlural: "{count} ແຈ້ງການ",
+        allTab: "ທັງໝົດ",
+        importantTab: "ສຳຄັນ",
+        utilitiesTab: "ນ້ຳ-ໄຟ & Wi-Fi",
+        communityTab: "ຊຸມຊົນ",
+        readDetails: "ອ່ານລາຍລະອຽດ →",
+        closeBtn: "ປິດ",
+      },
+      contact: {
+        badge: "ຊ່ວຍເຫຼືອນັກສຶກສາ",
+        campusTag: "ມຊ ດົງໂດກ",
+        title: "ຕິດຕໍ່ຫົວໜ້ານັກສຶກສາ & ໜ່ວຍງານຊ່ວຍເຫຼືອ",
+        namePlaceholder: "ຊື່ຂອງທ່ານ (ຕົວຢ່າງ ດາລາ)",
+        contactPlaceholder: "ເບີໂທ, @telegram ຫຼື ອີເມວ",
+        messagePlaceholder: "ຂຽນຄຳຖາມກ່ຽວກັບຫ້ອງ, ຊັ້ນ ຫຼື ການພັກເຊົາ...",
+        validationError: "ກະລຸນາປ້ອນຊື່, ຊ່ອງທາງຕິດຕໍ່ ແລະ ຂໍ້ຄວາມກ່ອນສົ່ງ.",
+        submitSuccess:
+          "ຂອບໃຈ {name}! ຄຳຖາມກ່ຽວກັບ «{topic}» ຖືກບັນທຶກແລ້ວ. ສຳລັບເລື່ອງດ່ວນ ກະລຸນາໂທ +856 20 5550 2026 ຫຼື ຕິດຕໍ່ຫ້ອງ 101.",
+        sendBtn: "ສົ່ງຂໍ້ຄວາມ",
+        footerBrand: "NUOL DORMITORY HUB — ວິທະຍາເຂດດົງໂດກ",
+        backToTop: "ກັບຂຶ້ນເທິງ ↑",
+      },
     },
   },
 };

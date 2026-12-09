@@ -19,7 +19,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "room-gallery", label: "Room Gallery", enLabel: "06" },
   { id: "facilities", label: "Facilities", enLabel: "07" },
   { id: "announcements", label: "Announcements", enLabel: "08" },
-  { id: "student-management", label: "គ្រប់គ្រងទិន្នន័យនិស្សិត", enLabel: "09" },
+  { id: "student-management", label: "Student Registration", enLabel: "09" },
   { id: "contact", label: "Contact", enLabel: "10" },
 ];
 
@@ -90,8 +90,8 @@ function buildFloorRooms(
       description:
         custom.description ??
         (status === "available"
-          ? `${typeLabel} is currently Free and ready for immediate semester check-in.`
-          : `${typeLabel} is currently Not Free (occupied by NUOL students).`),
+          ? `${typeLabel} is currently available for immediate semester check-in.`
+          : `${typeLabel} is currently occupied by NUOL students.`),
       positionLabel: custom.positionLabel ?? getWingPosition(num),
     };
   });
@@ -171,7 +171,7 @@ export const FLOORS_DATA: FloorInfo[] = [
     totalRooms: 20,
     availableCount: 3,
     highlights: [
-      "3D Sample Room: Bathroom 1 + Bed 1 & 2 Not Free + Bed 3 Free",
+      "3D Sample Room: Bathroom 1 + Beds 1 & 2 Occupied + Bed 3 Available",
       "Front balcony with vertical timber sunshades",
       "Strong Wi-Fi 6 coverage across Rooms 201–220",
       "Calm evening study atmosphere",
@@ -223,7 +223,7 @@ export const FLOORS_DATA: FloorInfo[] = [
         type: "quad",
         status: "occupied",
         capacity: "3 Students",
-        description: "Not Free — located next to the right-side stairwell for easy access.",
+        description: "Occupied — located next to the right-side stairwell for easy access.",
         positionLabel: "Far Right Wing",
       },
     }),
@@ -304,22 +304,22 @@ export const ROOM_TYPES: RoomTypeInfo[] = [
     subtitle: "Bed 1 • Bed 2 • Bed 3 + Bathroom 1",
     size: "30 m²",
     capacity: "3 Students",
-    feeLabel: "185,000 LAK / person / mo",
-    semesterFee: "880,000 LAK / person / semester",
-    deposit: "150,000 LAK / person",
-    utilities: "Utilities split 3 ways • 150 Mbps Fiber Wi-Fi",
+    accommodationCostLabel: "100% Free — Cambodian Scholarship Students",
+    scholarshipEligibility: "Exclusively for Eligible Cambodian Scholarship Students",
+    studentSupportNote: "Assisted by Student Leaders & Dormitory Support (Room 101)",
+    utilities: "Campus Utilities Included • 150 Mbps Fiber Wi-Fi",
     floorRange: "Floors 1, 2 & 3",
-    availability: "Bed 3 Open",
+    availability: "Bed 3 Available",
     sampleRoomCodes: ["105", "205", "312"],
     notFreeRoomCodes: ["103", "106", "112", "203", "206", "220", "303", "309"],
     bedBreakdown: [
-      { label: "Bed 1 • Not Free", status: "occupied" },
-      { label: "Bed 2 • Not Free", status: "occupied" },
-      { label: "Bed 3 • Free", status: "available" },
+      { label: "Bed 1 • Occupied", status: "occupied" },
+      { label: "Bed 2 • Occupied", status: "occupied" },
+      { label: "Bed 3 • Available", status: "available" },
     ],
     badge: "3D Preview",
     features: [
-      "3 wooden beds (Bed 1 & 2 Not Free • Bed 3 Free)",
+      "3 wooden beds (Beds 1 & 2 Occupied • Bed 3 Available)",
       "2 dedicated study zones + glass sliding balcony door",
       "En-suite shared bathroom (Bathroom 1)",
       "Private balcony for relaxing and laundry drying",
@@ -335,7 +335,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
     subtitle: "Fiber Mesh on Floors 1–3",
     description:
       "Dual-band Fiber Wi-Fi covering all Rooms 101–320 for online classes, research, and coding.",
-    hours: "24 Hours / Day",
+    hours: "24/7",
     location: "Floors 1, 2 & 3",
     iconName: "wifi",
   },
@@ -366,7 +366,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
     description:
       "Filtered drinking water dispensers on every floor plus a shared pantry for evening meal prep.",
     hours: "05:30 – 22:30",
-    location: "Floor 2 (Room 212)",
+    location: "All Floors & Room 212 Pantry",
     iconName: "utensils",
   },
   {
@@ -374,7 +374,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
     title: "Laundry & Balcony Drying",
     subtitle: "Automatic Washers + Private Balconies",
     description:
-      "Front balconies fitted with drying racks plus coin/QR washing machines on the ground level.",
+      "Front balconies fitted with drying racks and shared washing area on the ground level.",
     hours: "06:00 – 22:00",
     location: "All Balconies & Floor 1",
     iconName: "shirt",
@@ -385,7 +385,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
     subtitle: "3-Min Ride to Lecture Halls",
     description:
       "Dedicated bicycle racks and lined motorbike parking bays directly beside the right wing.",
-    hours: "24 Hours",
+    hours: "24/7",
     location: "Right Courtyard Bay",
     iconName: "bike",
   },
@@ -395,7 +395,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
     subtitle: "Cross-Ventilation & Emergency Lights",
     description:
       "Large windows and sliding balcony doors maximize airflow while backup power keeps Wi-Fi and corridors lit.",
-    hours: "All Day",
+    hours: "24/7",
     location: "Rooms 101–320",
     iconName: "zap",
   },
@@ -419,9 +419,9 @@ export const ANNOUNCEMENTS_DATA: AnnouncementItem[] = [
     title: "Semester 2026–2027 Room Renewal & Registration Open (101–320)",
     date: "08 Dec 2026",
     summary:
-      "Students can now reserve available rooms on Floors 1–3, including Bed 3 Available in Suite 205.",
+      "Students can now reserve available rooms on Floors 1–3, including Bed 3 available in Room 205.",
     details:
-      "Please bring your student ID card and last month's utility receipt to the Floor 1 reception desk (Room 101) Monday–Friday 08:30–16:30, or submit an inquiry via the Contact form below.",
+      "Please bring your student ID card to the Floor 1 Student Support desk (Room 101) Monday–Friday 08:30–16:30, or submit a Dormitory Request below.",
     pinned: true,
   },
   {
@@ -453,7 +453,7 @@ export const ANNOUNCEMENTS_DATA: AnnouncementItem[] = [
     title: "Monthly Water Tank & Bathroom Pressure Inspection",
     date: "01 Dec 2026",
     summary:
-      "Scheduled maintenance on Floor 3 (301–320) this Sunday from 09:00 to 11:00 AM.",
+      "Scheduled maintenance on Floor 3 (301–320) this Sunday from 09:00 to 11:00.",
     details:
       "Water pressure on Floor 3 may briefly fluctuate during the two-hour check. Thank you for your patience.",
   },
@@ -465,7 +465,7 @@ export const ROOM_GALLERY_ITEMS: RoomGalleryItem[] = [
     zoneLabel: "Zone 01 • Full Floor Plan",
     title: "Complete 30 m² Interior Cutaway Layout",
     subtitle: "Entryway, Study Desks, 3 Beds, Bathroom 1 & Balcony",
-    imageSrc: "/ezgif-frame-050.png",
+    imageSrc: "/ezgif-frame-050.webp",
     cropOrigin: "50% 50%",
     cropScale: 1,
     summary:
@@ -484,12 +484,12 @@ export const ROOM_GALLERY_ITEMS: RoomGalleryItem[] = [
     zoneLabel: "Zone 02 • Sleeping Area",
     title: "Sleeping Quarters — Beds 1, 2 & 3",
     subtitle: "Solid Wood Bed Frames, Mattresses & Nightstands",
-    imageSrc: "/ezgif-frame-050.png",
+    imageSrc: "/ezgif-frame-050.webp",
     cropOrigin: "57% 43%",
     cropScale: 2.0,
     summary:
       "Three well-spaced single wooden beds line the quiet back wall with personal nightstands between them. Beds 1 and 2 are currently occupied by senior NUOL students, while Bed 3 beside the bright glass balcony door is open for immediate semester check-in.",
-    dimensions: "Bed frame: 2.0m × 1.0m each",
+    dimensions: "2.0m × 1.0m per bed",
     recommendedFloor: "Bed 3 Available • Room 205",
     highlights: [
       "Sturdy solid wood frame with breathable foam mattress included",
@@ -502,13 +502,13 @@ export const ROOM_GALLERY_ITEMS: RoomGalleryItem[] = [
     id: "gallery-study",
     zoneLabel: "Zone 03 • Study Workstations",
     title: "Dedicated Study Desks & Entryway",
-    subtitle: "Ergonomic Seating, Desk Lamps & High-Speed Outlets",
-    imageSrc: "/ezgif-frame-050.png",
+    subtitle: "Ergonomic Seating, Desk Lamps & Power Outlets",
+    imageSrc: "/ezgif-frame-050.webp",
     cropOrigin: "45% 68%",
     cropScale: 2.15,
     summary:
       "Designed for late-night coding, thesis writing, and online lectures, the room includes dedicated study workstations equipped with warm task lamps, surge-protected power outlets, laptop space, and comfortable back-supported chairs.",
-    dimensions: "Desk: 120cm × 60cm workspace",
+    dimensions: "120cm × 60cm desk workspace",
     recommendedFloor: "All 3-Bed Suites (Floors 1–3)",
     highlights: [
       "Dedicated LED task lamp on each desk to avoid disturbing sleeping roommates",
@@ -522,7 +522,7 @@ export const ROOM_GALLERY_ITEMS: RoomGalleryItem[] = [
     zoneLabel: "Zone 04 • En-Suite Bathroom",
     title: "Private En-Suite Bathroom (Bathroom 1)",
     subtitle: "Tiled Shower Enclosure, Pedestal Sink & Mirror",
-    imageSrc: "/ezgif-frame-050.png",
+    imageSrc: "/ezgif-frame-050.webp",
     cropOrigin: "23% 52%",
     cropScale: 2.35,
     summary:
@@ -541,17 +541,17 @@ export const ROOM_GALLERY_ITEMS: RoomGalleryItem[] = [
     zoneLabel: "Zone 05 • Balcony & Daylight",
     title: "Sliding Glass Door & Private Balcony",
     subtitle: "Timber Accent Cladding, Steel Railings & Airflow",
-    imageSrc: "/ezgif-frame-050.png",
+    imageSrc: "/ezgif-frame-050.webp",
     cropOrigin: "77% 57%",
     cropScale: 2.15,
     summary:
-      "A triple-panel aluminum sliding glass door opens directly onto a shaded outdoor balcony finished with warm horizontal timber siding and horizontal steel safety railings—perfect for drying laundry naturally or taking an evening study break.",
+      "A triple-panel aluminum sliding glass door opens directly onto a shaded outdoor balcony finished with warm timber siding and horizontal steel safety railings—perfect for drying laundry naturally or taking an evening study break.",
     dimensions: "3.2m × 1.1m private balcony",
     recommendedFloor: "Floors 1, 2 & 3 Front Facade",
     highlights: [
       "Triple-panel sliding glass floods the interior with soft natural daylight",
       "Horizontal steel safety balustrade with built-in laundry drying clearance",
-      "Timber slat privacy wall shields neighbors while letting cool Dong Dok breeze in",
+      "Timber slat privacy wall shields from neighbors while letting the cool Dong Dok breeze in",
       "Curtain track ready for full blackout privacy whenever needed",
     ],
   },
@@ -560,11 +560,11 @@ export const ROOM_GALLERY_ITEMS: RoomGalleryItem[] = [
     zoneLabel: "Zone 06 • Doorway Perspective",
     title: "Real Corridor Entrance View Into the Room",
     subtitle: "Walk-In Angle Looking Through the Open Timber Door",
-    imageSrc: "/ezgif-frame-039.png",
+    imageSrc: "/ezgif-frame-039.webp",
     cropOrigin: "50% 50%",
     cropScale: 1,
     summary:
-      "Stepping up to the open wooden doorway reveals the sunlit interior floor plan straight ahead: notice the adjacent shaded balcony with laundry space on the left and the welcoming hardwood floor leading straight to the study desk and beds.",
+      "Stepping up to the open wooden doorway reveals the sunlit room interior ahead: notice the adjacent shaded balcony with laundry space on the left and the welcoming hardwood floor leading directly to the study desk and beds.",
     dimensions: "Standard 90cm solid timber door",
     recommendedFloor: "Floor 2 Corridor Approach",
     highlights: [

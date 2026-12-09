@@ -58,14 +58,16 @@ export default function HeroAndShowcaseSections({
   >("all");
   const [selectedRoomCode, setSelectedRoomCode] = useState<string>("205");
 
-  const {
-    students,
-    language,
-    adminSession,
-    setSelfRegPrefillTarget,
-    clearSelfSubmissionReceipt,
-    setPortalView,
-  } = useStudentStore();
+  const students = useStudentStore((s) => s.students);
+  const language = useStudentStore((s) => s.language);
+  const adminSession = useStudentStore((s) => s.adminSession);
+  const setSelfRegPrefillTarget = useStudentStore(
+    (s) => s.setSelfRegPrefillTarget
+  );
+  const clearSelfSubmissionReceipt = useStudentStore(
+    (s) => s.clearSelfSubmissionReceipt
+  );
+  const setPortalView = useStudentStore((s) => s.setPortalView);
   const isAuthenticatedAdmin = Boolean(adminSession?.authenticated);
   const t = TRANSLATIONS[language];
 
@@ -152,7 +154,7 @@ export default function HeroAndShowcaseSections({
             >
               <NuolLogo size="xs" shape="circle" />
               <span className="font-display">
-                NUOL DORMITORY HUB — DONG DOK
+                {t.site.hero.badge}
               </span>
             </motion.div>
 
@@ -161,14 +163,14 @@ export default function HeroAndShowcaseSections({
               mode="mount"
               delay={0.12}
               wordStagger={0.13}
-              text="Home •"
-              accentText="3D Dormitory Hub"
+              text={t.site.hero.titlePrimary}
+              accentText={t.site.hero.titleAccent}
               className="hero-text-shadow-light dark:hero-text-shadow-dark mt-3 text-2xl leading-[1.2] font-extrabold text-slate-950 sm:text-4xl dark:text-white"
               accentClassName="text-cyan-800 dark:text-cyan-300"
             />
 
             <TypewriterSubtitle
-              text="National University of Laos — Dong Dok Campus"
+              text={t.site.hero.subtitle}
               startDelayMs={520}
               charDelayMs={34}
               className="hero-text-shadow-light dark:hero-text-shadow-dark mt-1.5 font-display text-xs font-bold tracking-wide text-cyan-900 sm:text-sm dark:text-cyan-200"
@@ -178,10 +180,7 @@ export default function HeroAndShowcaseSections({
               mode="mount"
               delay={1.05}
               className="hero-text-shadow-light dark:hero-text-shadow-dark mt-2.5 space-y-1 text-xs leading-relaxed font-semibold text-slate-900 sm:text-sm dark:text-slate-100"
-              lines={[
-                "Personal website showcasing our 3-story residence and interactive 3D room cutaway at Dong Dok Campus.",
-                "Scroll smoothly to explore every angle.",
-              ]}
+              lines={[t.site.hero.desc1, t.site.hero.desc2]}
             />
 
             <motion.div
@@ -208,7 +207,7 @@ export default function HeroAndShowcaseSections({
                 className="relative z-20 flex cursor-pointer items-center gap-1.5 rounded-xl bg-cyan-700 px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:bg-cyan-600 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
               >
                 <Move3d className="h-3.5 w-3.5" />
-                <span>3D Dormitory</span>
+                <span>{t.site.hero.cta3d}</span>
               </motion.button>
 
               <motion.button
@@ -218,7 +217,7 @@ export default function HeroAndShowcaseSections({
                 className="glass-surface-strong relative z-20 flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-slate-950 transition hover:scale-[1.02] dark:text-white"
               >
                 <Layers className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-300" />
-                <span>Floors 1–3</span>
+                <span>{t.site.hero.ctaFloors}</span>
               </motion.button>
 
               <motion.button
@@ -228,7 +227,7 @@ export default function HeroAndShowcaseSections({
                 className="glass-surface relative z-20 flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-white/70 dark:text-slate-100"
               >
                 <BedDouble className="h-3.5 w-3.5 text-amber-700 dark:text-amber-300" />
-                <span>Rooms</span>
+                <span>{t.site.hero.ctaRooms}</span>
               </motion.button>
 
               <motion.button
@@ -255,7 +254,7 @@ export default function HeroAndShowcaseSections({
               className="hero-text-shadow-light dark:hero-text-shadow-dark relative z-20 mt-5 inline-flex cursor-pointer items-center gap-1.5 text-[11px] font-bold text-slate-900 transition hover:text-cyan-800 dark:text-slate-100 dark:hover:text-cyan-300"
             >
               <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
-              <span>Scroll down (Scroll Sync)</span>
+              <span>{t.site.hero.scrollHint}</span>
             </motion.button>
           </div>
         </div>
@@ -282,11 +281,11 @@ export default function HeroAndShowcaseSections({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-900 dark:text-cyan-200">
                 <User className="h-3 w-3" />
-                <span>About Me</span>
+                <span>{t.site.about.badge}</span>
               </span>
               <span className="flex items-center gap-1 text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                 <MapPin className="h-3 w-3 text-cyan-700 dark:text-cyan-300" />
-                <span>Room 201 • Floor 2</span>
+                <span>{t.site.about.locationTag}</span>
               </span>
             </div>
 
@@ -294,7 +293,7 @@ export default function HeroAndShowcaseSections({
               as="h2"
               mode="inView"
               delay={0.08}
-              text="NUOL Student at Dong Dok Campus"
+              text={t.site.about.title}
               className="mt-3 text-xl font-bold text-slate-950 dark:text-white"
             />
 
@@ -302,10 +301,7 @@ export default function HeroAndShowcaseSections({
               mode="inView"
               delay={0.28}
               className="mt-2 space-y-1 text-xs leading-relaxed text-slate-800 dark:text-slate-200"
-              lines={[
-                "Hi! I live in Room 201 on Floor 2 at the National University of Laos (Dong Dok Campus).",
-                "I created this hub to give incoming students a clear 3D look at the building, all three floors, and real room setups.",
-              ]}
+              lines={[t.site.about.p1, t.site.about.p2]}
             />
 
             <motion.div
@@ -315,11 +311,7 @@ export default function HeroAndShowcaseSections({
               viewport={VIEWPORT_CONFIG}
               className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold"
             >
-              {[
-                "Fiber Wi-Fi on All Floors",
-                "3-Min Ride to Class",
-                "Quiet Study Wing",
-              ].map((tag) => (
+              {t.site.about.tags.map((tag) => (
                 <motion.span
                   key={tag}
                   variants={cardItemVariants}
@@ -354,10 +346,11 @@ export default function HeroAndShowcaseSections({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-900 dark:text-cyan-200">
                 <Move3d className="h-3 w-3" />
-                <span>3D Dormitory</span>
+                <span>{t.site.dormitory3d.badge}</span>
               </span>
               <span className="font-display text-[11px] font-bold text-cyan-800 dark:text-cyan-300">
-                Frame {String(currentFrame).padStart(2, "0")}/
+                {t.site.dormitory3d.framePrefix}{" "}
+                {String(currentFrame).padStart(2, "0")}/
                 {TOTAL_ANIMATION_FRAMES}
               </span>
             </div>
@@ -366,7 +359,7 @@ export default function HeroAndShowcaseSections({
               as="h2"
               mode="inView"
               delay={0.08}
-              text="Select 3D Camera View"
+              text={t.site.dormitory3d.title}
               className="mt-2.5 text-lg font-bold text-slate-950 dark:text-white"
             />
 
@@ -381,7 +374,10 @@ export default function HeroAndShowcaseSections({
                 className="mt-1 text-[11px] font-medium text-slate-700 dark:text-slate-300"
               >
                 {manualFrame !== null
-                  ? `Inspecting custom frame ${String(currentFrame).padStart(2, "0")} of ${TOTAL_ANIMATION_FRAMES}`
+                  ? interpolate(t.site.dormitory3d.customFrameDesc, {
+                      frame: String(currentFrame).padStart(2, "0"),
+                      total: TOTAL_ANIMATION_FRAMES,
+                    })
                   : (CAMERA_PRESETS.find((p) => p.id === activePreset)
                       ?.description ?? "")}
               </motion.p>
@@ -429,7 +425,7 @@ export default function HeroAndShowcaseSections({
               <div className="flex items-center justify-between text-[11px] font-semibold text-slate-800 dark:text-slate-200">
                 <span className="flex items-center gap-1">
                   <Film className="h-3 w-3 text-cyan-700 dark:text-cyan-300" />
-                  <span>Scrub Frame</span>
+                  <span>{t.site.dormitory3d.scrubFrame}</span>
                 </span>
                 {activePreset !== "scroll" || manualFrame !== null ? (
                   <button
@@ -438,11 +434,11 @@ export default function HeroAndShowcaseSections({
                     className="relative z-20 flex cursor-pointer items-center gap-1 rounded-lg bg-cyan-600/15 px-2 py-0.5 text-[10px] font-bold text-cyan-900 dark:text-cyan-200"
                   >
                     <RotateCcw className="h-2.5 w-2.5" />
-                    <span>Scroll Sync</span>
+                    <span>{t.site.scrollSyncBtn}</span>
                   </button>
                 ) : (
                   <span className="text-[10px] text-emerald-800 dark:text-emerald-300">
-                    Synced with Scroll
+                    {t.site.dormitory3d.syncedWithScroll}
                   </span>
                 )}
               </div>
@@ -463,11 +459,9 @@ export default function HeroAndShowcaseSections({
               <div className="glass-surface mt-3 flex items-center justify-between gap-2 rounded-xl px-3 py-2">
                 <div className="min-w-0 text-[11px]">
                   <div className="font-bold text-slate-950 dark:text-white">
-                    Room 205 (3D Model)
+                    {t.site.dormitory3d.sampleRoomTitle}
                   </div>
                   <div className="font-semibold text-cyan-800 dark:text-cyan-300">
-                    {sampleRoom205.occupiedBeds}/{sampleRoom205.bedCapacity}{" "}
-                    {t.table.bedLabel} •{" "}
                     {interpolate(t.roomIntegration.freeBedsLabel, {
                       free: sampleRoom205.freeBeds,
                       capacity: sampleRoom205.bedCapacity,
@@ -525,10 +519,12 @@ export default function HeroAndShowcaseSections({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-900 dark:text-cyan-200">
                 <Layers className="h-3 w-3" />
-                <span>Explore Floors 1, 2 & 3</span>
+                <span>{t.site.floors.badge}</span>
               </span>
               <span className="font-display text-[11px] font-bold text-cyan-800 dark:text-cyan-300">
-                {activeFloor ? `Floor ${activeFloor}` : currentFloorInfo.roomRange}
+                {activeFloor
+                  ? `${t.site.floors.floorPrefix} ${activeFloor}`
+                  : currentFloorInfo.roomRange}
               </span>
             </div>
 
@@ -570,7 +566,7 @@ export default function HeroAndShowcaseSections({
                         : "glass-surface text-slate-900 hover:bg-cyan-500/15 dark:text-slate-100"
                     }`}
                   >
-                    Floor {floorNum}
+                    {t.site.floors.floorPrefix} {floorNum}
                   </motion.button>
                 );
               })}
@@ -601,7 +597,7 @@ export default function HeroAndShowcaseSections({
                     : "glass-surface text-slate-800 dark:text-slate-200"
                 }`}
               >
-                All ({currentFloorRooms.length})
+                {t.site.floors.allFilter} ({currentFloorRooms.length})
               </button>
               <button
                 type="button"
@@ -613,7 +609,7 @@ export default function HeroAndShowcaseSections({
                 }`}
               >
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                <span>Free ({freeCount})</span>
+                <span>{t.site.floors.availableFilter} ({freeCount})</span>
               </button>
               <button
                 type="button"
@@ -625,7 +621,7 @@ export default function HeroAndShowcaseSections({
                 }`}
               >
                 <span className="h-2 w-2 rounded-full bg-rose-400" />
-                <span>Not Free ({notFreeCount})</span>
+                <span>{t.site.floors.occupiedFilter} ({notFreeCount})</span>
               </button>
             </div>
 
@@ -775,7 +771,10 @@ export default function HeroAndShowcaseSections({
                     {selectedRoomSummary.positionLabel} •{" "}
                     {selectedRoomSummary.isCommon
                       ? t.roomIntegration.roomStatusShared
-                      : `${selectedRoomSummary.occupiedBeds}/${selectedRoomSummary.bedCapacity} ${t.table.bedLabel}`}
+                      : interpolate(t.roomIntegration.freeBedsLabel, {
+                          free: selectedRoomSummary.freeBeds,
+                          capacity: selectedRoomSummary.bedCapacity,
+                        })}
                   </span>
                   <div className="flex items-center gap-2">
                     {!selectedRoomSummary.isCommon &&
@@ -822,7 +821,7 @@ export default function HeroAndShowcaseSections({
                       >
                         {selectedRoomSummary.freeBeds > 0
                           ? `${t.nav.studentPortal} →`
-                          : "Room Details ↓"}
+                          : t.site.floors.roomDetailsLink}
                       </button>
                     )}
                   </div>

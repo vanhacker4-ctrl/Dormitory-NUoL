@@ -30,6 +30,16 @@ const ROLE_PERMISSIONS_MAP: Record<UserRole, RolePermissions> = {
     canTransfer: true,
     canManageDemoData: false,
   },
+  leader: {
+    role: "leader",
+    canView: true,
+    canViewSensitivePII: false,
+    canCreate: false,
+    canEdit: false,
+    canDelete: false,
+    canTransfer: false,
+    canManageDemoData: false,
+  },
   viewer: {
     role: "viewer",
     canView: true,

@@ -29,6 +29,7 @@ import {
   ROOM_TYPES,
 } from "../data/dormitoryData";
 import { computeRoomOccupancies } from "../data/roomInventory";
+import { TRANSLATIONS, interpolate } from "../i18n/translations";
 import { useStudentStore } from "../store/useStudentStore";
 import type {
   AnnouncementCategory,
@@ -89,6 +90,8 @@ export default function CampusInfoSections({
   const [formError, setFormError] = useState<string | null>(null);
 
   const students = useStudentStore((s) => s.students);
+  const language = useStudentStore((s) => s.language);
+  const t = TRANSLATIONS[language];
   const roomOccupancies = useMemo(
     () => computeRoomOccupancies(students),
     [students]
@@ -109,7 +112,7 @@ export default function CampusInfoSections({
   const sampleRoom205 = roomOccupancies.find((r) => r.code === "205");
   const activeBedBreakdown = sampleRoom205
     ? sampleRoom205.bedSlots.map((slot) => ({
-        label: `Bed ${slot.bedNumber} • ${slot.occupied ? "Not Free" : "Free"}`,
+        label: `${t.table.bedLabel} ${slot.bedNumber} • ${slot.occupied ? t.form.bedOccupiedTag : t.form.bedFreeTag}`,
         status: slot.occupied ? ("occupied" as const) : ("available" as const),
       }))
     : activeRoom.bedBreakdown;
@@ -127,15 +130,16 @@ export default function CampusInfoSections({
   const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!senderName.trim() || !senderContact.trim() || !messageText.trim()) {
-      setFormError(
-        "Please enter your name, phone/Telegram/email, and message before sending."
-      );
+      setFormError(t.site.contact.validationError);
       setSubmittedNotice(null);
       return;
     }
     setFormError(null);
     setSubmittedNotice(
-      `Thank you, ${senderName.trim()}! Your inquiry about "${inquiryTopic}" has been recorded.`
+      interpolate(t.site.contact.submitSuccess, {
+        name: senderName.trim(),
+        topic: inquiryTopic,
+      })
     );
     setSenderName("");
     setSenderContact("");
@@ -166,7 +170,7 @@ export default function CampusInfoSections({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-900 dark:text-cyan-200">
                 <BedDouble className="h-3 w-3" />
-                <span>Room Info</span>
+                <span>{t.site.rooms.badge}</span>
               </span>
               <WordRevealText
                 as="h2"
@@ -179,10 +183,12 @@ export default function CampusInfoSections({
 
             <div className="relative z-20 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-bold text-emerald-900 dark:text-emerald-200">
-                {liveQuadStats.freeCount} Free Rooms
+                {interpolate(t.site.rooms.roomsWithOpenBedsCount, {
+                  count: liveQuadStats.freeCount,
+                })}
               </span>
               <span className="rounded-full bg-amber-500/20 px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200">
-                {activeRoom.feeLabel} • {activeRoom.size}
+                {t.site.rooms.freeBadge} • {activeRoom.size}
               </span>
             </div>
           </motion.div>
@@ -203,7 +209,7 @@ export default function CampusInfoSections({
             <div className="flex flex-col justify-between gap-3 border-b border-slate-900/10 pb-3.5 sm:flex-row sm:items-center dark:border-white/10">
               <div>
                 <div className="text-[11px] font-bold text-cyan-800 dark:text-cyan-300">
-                  Selected Room Details • {activeRoom.floorRange}
+                  {t.site.rooms.specHeader} • {activeRoom.floorRange}
                 </div>
                 <h3 className="mt-0.5 text-base font-bold text-slate-950 sm:text-lg dark:text-white">
                   {activeRoom.title}
@@ -217,7 +223,7 @@ export default function CampusInfoSections({
                   className="relative z-20 flex cursor-pointer items-center gap-1.5 rounded-xl bg-cyan-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-cyan-600 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
                 >
                   <Eye className="h-3.5 w-3.5" />
-                  <span>View in 3D</span>
+                  <span>{t.site.rooms.viewIn3d}</span>
                 </button>
                 <button
                   type="button"
@@ -225,7 +231,7 @@ export default function CampusInfoSections({
                   className="glass-surface relative z-20 flex cursor-pointer items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-cyan-900 transition hover:bg-cyan-500/15 dark:text-cyan-200"
                 >
                   <Images className="h-3.5 w-3.5" />
-                  <span>Interior Photos ↓</span>
+                  <span>{t.site.rooms.interiorPhotos}</span>
                 </button>
                 <button
                   type="button"
@@ -235,7 +241,7 @@ export default function CampusInfoSections({
                   }}
                   className="glass-surface relative z-20 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-cyan-500/15 dark:text-slate-100"
                 >
-                  Inquire / Book Room
+                  {t.site.rooms.inquireBook}
                 </button>
               </div>
             </div>
@@ -247,28 +253,28 @@ export default function CampusInfoSections({
               viewport={VIEWPORT_CONFIG}
               className="mt-4 grid gap-4 md:grid-cols-3"
             >
-              {/* Pricing & Utilities */}
+              {/* Free Accommodation & Student Support */}
               <motion.div
                 variants={cardItemVariants}
                 className="glass-surface rounded-xl p-3.5"
               >
                 <div className="text-xs font-bold text-slate-950 dark:text-white">
-                  Rates & Utilities
+                  {t.site.rooms.supportTitle}
                 </div>
                 <div className="mt-2 space-y-1.5 text-xs text-slate-800 dark:text-slate-200">
                   <div>
-                    <span className="font-semibold">Monthly: </span>
-                    <span className="font-bold text-cyan-800 dark:text-cyan-300">
-                      {activeRoom.feeLabel}
+                    <span className="font-semibold">{t.site.rooms.costLabel}: </span>
+                    <span className="font-bold text-emerald-800 dark:text-emerald-300">
+                      {t.site.rooms.costValue}
                     </span>
                   </div>
                   <div>
-                    <span className="font-semibold">Semester: </span>
-                    <span>{activeRoom.semesterFee}</span>
+                    <span className="font-semibold">{t.site.rooms.eligibilityLabel}: </span>
+                    <span>{t.site.rooms.eligibilityValue}</span>
                   </div>
                   <div>
-                    <span className="font-semibold">Deposit: </span>
-                    <span>{activeRoom.deposit}</span>
+                    <span className="font-semibold">{t.site.rooms.supportLabel}: </span>
+                    <span>{t.site.rooms.supportValue}</span>
                   </div>
                   <div className="text-[11px] text-slate-700 dark:text-slate-300">
                     {activeRoom.utilities}
@@ -282,7 +288,7 @@ export default function CampusInfoSections({
                 className="glass-surface rounded-xl p-3.5"
               >
                 <div className="text-xs font-bold text-slate-950 dark:text-white">
-                  Bed Status & Room Numbers
+                  {t.site.rooms.bedStatusTitle}
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {activeBedBreakdown.map((bed) => (
@@ -299,23 +305,23 @@ export default function CampusInfoSections({
                   ))}
                 </div>
                 <div className="mt-2.5 text-[11px] font-semibold text-emerald-900 dark:text-emerald-300">
-                  Free Rooms:{" "}
+                  {t.site.rooms.roomsWithOpenBedsLabel}:{" "}
                   <span className="font-display">
                     {liveQuadStats.sampleFreeCodes.length > 0
                       ? liveQuadStats.sampleFreeCodes.map((c) => `#${c}`).join(", ")
-                      : "None"}
+                      : t.site.rooms.noneLabel}
                   </span>
                 </div>
                 <div className="mt-1 text-[11px] font-semibold text-rose-900 dark:text-rose-300">
-                  Not Free:{" "}
+                  {t.site.rooms.occupiedFullLabel}:{" "}
                   <span className="font-display">
                     {liveQuadStats.fullCodes.length > 0
                       ? liveQuadStats.fullCodes.map((c) => `#${c}`).join(", ")
-                      : "None"}
+                      : t.site.rooms.noneLabel}
                   </span>
                 </div>
                 <div className="mt-1 text-[11px] text-slate-700 dark:text-slate-300">
-                  Size {activeRoom.size} • Capacity {activeRoom.capacity}
+                  {t.site.rooms.sizeLabel}: {activeRoom.size} • {t.site.rooms.capacityLabel}: {activeRoom.capacity}
                 </div>
               </motion.div>
 
@@ -325,7 +331,7 @@ export default function CampusInfoSections({
                 className="glass-surface rounded-xl p-3.5"
               >
                 <div className="text-xs font-bold text-slate-950 dark:text-white">
-                  In-Room Furnishings
+                  {t.site.rooms.furnishingsTitle}
                 </div>
                 <ul className="mt-2 space-y-1.5">
                   {activeRoom.features.map((feat) => (
@@ -373,14 +379,14 @@ export default function CampusInfoSections({
           >
             <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-900 dark:text-cyan-200">
               <Wrench className="h-3 w-3" />
-              <span>Facilities & Services</span>
+              <span>{t.site.facilities.badge}</span>
             </span>
 
             <WordRevealText
               as="h2"
               mode="inView"
               delay={0.08}
-              text="Dormitory Amenities"
+              text={t.site.facilities.title}
               className="mt-2.5 text-lg font-bold text-slate-950 dark:text-white"
             />
 
@@ -484,19 +490,23 @@ export default function CampusInfoSections({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-200">
                 <Bell className="h-3 w-3" />
-                <span>Announcements</span>
+                <span>{t.site.announcements.badge}</span>
               </span>
               <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-                {visibleNotices.length} notices
+                {visibleNotices.length === 1
+                  ? t.site.announcements.noticeSingular
+                  : interpolate(t.site.announcements.noticePlural, {
+                      count: visibleNotices.length,
+                    })}
               </span>
             </div>
 
             <div className="relative z-20 mt-3 flex flex-wrap gap-1.5">
               {[
-                { id: "all", label: "All" },
-                { id: "important", label: "Important" },
-                { id: "utilities", label: "Utilities" },
-                { id: "community", label: "Community" },
+                { id: "all", label: t.site.announcements.allTab },
+                { id: "important", label: t.site.announcements.importantTab },
+                { id: "utilities", label: t.site.announcements.utilitiesTab },
+                { id: "community", label: t.site.announcements.communityTab },
               ].map((tab) => {
                 const active = noticeFilter === tab.id;
                 return (
@@ -554,7 +564,7 @@ export default function CampusInfoSections({
                     {notice.title}
                   </div>
                   <div className="mt-1 text-[11px] font-semibold text-cyan-800 dark:text-cyan-300">
-                    Read details →
+                    {t.site.announcements.readDetails}
                   </div>
                 </motion.button>
               ))}
@@ -619,7 +629,7 @@ export default function CampusInfoSections({
                   onClick={() => setActiveNotice(null)}
                   className="cursor-pointer rounded-xl bg-cyan-700 px-4 py-2 text-xs font-semibold text-white dark:bg-cyan-400 dark:text-slate-950"
                 >
-                  Close
+                  {t.site.announcements.closeBtn}
                 </button>
               </div>
             </motion.div>
@@ -652,10 +662,10 @@ export default function CampusInfoSections({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-900 dark:text-cyan-200">
                 <MessageSquare className="h-3 w-3" />
-                <span>Contact</span>
+                <span>{t.site.contact.badge}</span>
               </span>
               <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-                NUOL Dong Dok
+                {t.site.contact.campusTag}
               </span>
             </div>
 
@@ -663,7 +673,7 @@ export default function CampusInfoSections({
               as="h2"
               mode="inView"
               delay={0.08}
-              text="Send an Inquiry or Book a Visit"
+              text={t.site.contact.title}
               className="mt-2.5 text-lg font-bold text-slate-950 dark:text-white"
             />
 
@@ -675,7 +685,7 @@ export default function CampusInfoSections({
               </span>
               <span className="glass-surface inline-flex items-center gap-1 rounded-lg px-2 py-1">
                 <Mail className="h-3 w-3 text-amber-700 dark:text-amber-300" />
-                <span>dongdok.dormhub@nuol.example</span>
+                <span>dongdok.dormhub@nuol.edu.la</span>
               </span>
             </div>
 
@@ -700,7 +710,7 @@ export default function CampusInfoSections({
                   aria-label="Your name"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
-                  placeholder="Your name (e.g. Dara)"
+                  placeholder={t.site.contact.namePlaceholder}
                   className="glass-surface w-full rounded-xl px-3 py-2 text-xs text-slate-950 placeholder:text-slate-600 focus:ring-2 focus:ring-cyan-500 focus:outline-none dark:text-white dark:placeholder:text-slate-400"
                 />
                 <input
@@ -709,7 +719,7 @@ export default function CampusInfoSections({
                   aria-label="Phone, Telegram, or Email"
                   value={senderContact}
                   onChange={(e) => setSenderContact(e.target.value)}
-                  placeholder="Phone / @telegram"
+                  placeholder={t.site.contact.contactPlaceholder}
                   className="glass-surface w-full rounded-xl px-3 py-2 text-xs text-slate-950 placeholder:text-slate-600 focus:ring-2 focus:ring-cyan-500 focus:outline-none dark:text-white dark:placeholder:text-slate-400"
                 />
               </motion.div>
@@ -743,7 +753,7 @@ export default function CampusInfoSections({
                 rows={3}
                 value={messageText}
                 onChange={(e) => setMessageText(e.target.value)}
-                placeholder="Write your question about rooms, floors, or campus life..."
+                placeholder={t.site.contact.messagePlaceholder}
                 className="glass-surface mt-2.5 w-full rounded-xl px-3 py-2 text-xs text-slate-950 placeholder:text-slate-600 focus:ring-2 focus:ring-cyan-500 focus:outline-none dark:text-white dark:placeholder:text-slate-400"
               />
             </motion.div>
@@ -778,7 +788,7 @@ export default function CampusInfoSections({
                 className="relative z-20 flex cursor-pointer items-center gap-1.5 rounded-xl bg-cyan-700 px-4 py-2 text-xs font-semibold text-white shadow transition hover:bg-cyan-600 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
               >
                 <Send className="h-3.5 w-3.5" />
-                <span>Send Message</span>
+                <span>{t.site.contact.sendBtn}</span>
               </button>
             </div>
           </motion.form>
@@ -790,14 +800,14 @@ export default function CampusInfoSections({
           >
             <span className="font-display inline-flex items-center gap-2 font-bold text-slate-950 dark:text-white">
               <NuolLogo size="xs" />
-              <span>NUOL DORMITORY HUB — DONG DOK CAMPUS</span>
+              <span>{t.site.contact.footerBrand}</span>
             </span>
             <button
               type="button"
               onClick={() => onNavigate("hero")}
               className="relative z-20 cursor-pointer rounded-lg bg-cyan-500/15 px-2.5 py-1 font-semibold text-cyan-900 transition hover:bg-cyan-500/25 dark:text-cyan-200"
             >
-              Back to Top ↑
+              {t.site.contact.backToTop}
             </button>
           </footer>
         </div>

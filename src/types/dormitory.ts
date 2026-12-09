@@ -48,9 +48,9 @@ export interface RoomTypeInfo {
   subtitle: string;
   size: string;
   capacity: string;
-  feeLabel: string;
-  semesterFee: string;
-  deposit: string;
+  accommodationCostLabel: string;
+  scholarshipEligibility: string;
+  studentSupportNote: string;
   utilities: string;
   floorRange: string;
   availability: string;

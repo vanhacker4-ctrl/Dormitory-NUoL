@@ -18,7 +18,7 @@ const FLOOR_FRAME_MAP: Record<FloorNumber, number> = {
 
 function getFrameUrl(zeroBasedIndex: number): string {
   const num = String(zeroBasedIndex + 1).padStart(3, "0");
-  return `/ezgif-frame-${num}.png`;
+  return `/ezgif-frame-${num}.webp`;
 }
 
 interface DormitoryAnimationCanvasProps {
@@ -48,20 +48,24 @@ export default function DormitoryAnimationCanvas({
   const onFrameChangeRef = useRef(onFrameChange);
   const onLoadProgressRef = useRef(onLoadProgress);
   const needsRedrawRef = useRef(true);
+  const wakeLoopRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     presetRef.current = activePreset;
     needsRedrawRef.current = true;
+    wakeLoopRef.current?.();
   }, [activePreset]);
 
   useEffect(() => {
     floorRef.current = activeFloor;
     needsRedrawRef.current = true;
+    wakeLoopRef.current?.();
   }, [activeFloor]);
 
   useEffect(() => {
     manualFrameRef.current = manualFrame;
     needsRedrawRef.current = true;
+    wakeLoopRef.current?.();
   }, [manualFrame]);
 
   useEffect(() => {
@@ -97,6 +101,7 @@ export default function DormitoryAnimationCanvas({
         framesRef.current[idx] = img;
         loadedCount += 1;
         needsRedrawRef.current = true;
+        wakeLoopRef.current?.();
         onLoadProgressRef.current?.(loadedCount);
         loadNext();
       };
@@ -240,14 +245,45 @@ export default function DormitoryAnimationCanvas({
         }
       }
 
+      const settled =
+        !needsRedrawRef.current &&
+        Math.abs(targetFloat - currentFloat) < 0.004 &&
+        (lastDrawnFloat < 0 || Math.abs(clamped - lastDrawnFloat) <= 0.003);
+
+      if (settled) {
+        rafId = 0;
+        return;
+      }
+
       rafId = requestAnimationFrame(renderLoop);
     };
 
+    const wakeLoop = () => {
+      if (rafId === 0) {
+        lastNow = performance.now();
+        rafId = requestAnimationFrame(renderLoop);
+      }
+    };
+
+    const handleScrollWake = () => {
+      wakeLoop();
+    };
+    const handleResizeWake = () => {
+      syncCanvasSize();
+      wakeLoop();
+    };
+
+    wakeLoopRef.current = wakeLoop;
+    window.removeEventListener("resize", syncCanvasSize);
+    window.addEventListener("resize", handleResizeWake, { passive: true });
+    window.addEventListener("scroll", handleScrollWake, { passive: true });
     rafId = requestAnimationFrame(renderLoop);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", syncCanvasSize);
+      wakeLoopRef.current = null;
+      if (rafId !== 0) cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", handleResizeWake);
+      window.removeEventListener("scroll", handleScrollWake);
     };
   }, [scrollProgressRef]);
 

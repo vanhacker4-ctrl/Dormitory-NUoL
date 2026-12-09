@@ -51,7 +51,9 @@ function getInitialAdminSession(): AdminSession | null {
       typeof parsed.token === "string" &&
       parsed.token.length > 0 &&
       (!parsed.expiresAt || Date.parse(parsed.expiresAt) > Date.now()) &&
-      (parsed.role === "admin" || parsed.role === "staff")
+      (parsed.role === "admin" ||
+        parsed.role === "staff" ||
+        parsed.role === "leader")
     ) {
       return parsed;
     }
@@ -173,7 +175,9 @@ export const useStudentStore = create<StudentStoreState>((set, get) => {
   portalView: getInitialPortalView(),
   adminSession: initialSession,
   role: initialRole,
-  maskPII: initialRole === "viewer",
+  maskPII:
+    initialRole === "viewer" ||
+    (initialRole === "leader" && !initialSession?.permissions?.canViewSensitivePII),
 
   filters: DEFAULT_FILTERS,
   sortField: "roomNumber",
@@ -575,14 +579,23 @@ export const useStudentStore = create<StudentStoreState>((set, get) => {
       set({
         adminSession: session,
         role: session.role,
-        maskPII: false,
+        maskPII:
+          session.role === "leader" && !session.permissions?.canViewSensitivePII,
         submitting: false,
         error: null,
       });
       await get().loadStudents();
       return true;
-    } catch {
-      set({ submitting: false });
+    } catch (err) {
+      const message =
+        err instanceof StudentServiceError
+          ? err.statusCode === 401
+            ? null
+            : err.message
+          : err instanceof Error
+            ? err.message
+            : null;
+      set({ submitting: false, error: message });
       return false;
     }
   },

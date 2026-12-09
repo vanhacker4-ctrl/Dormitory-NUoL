@@ -585,9 +585,11 @@ export default function StudentForm({
             >
               <option value="full">{t.enums.scholarship.full}</option>
               <option value="partial">{t.enums.scholarship.partial}</option>
-              <option value="self_funded">
-                {t.enums.scholarship.self_funded}
-              </option>
+              {editingStudent?.scholarshipStatus === "self_funded" ? (
+                <option value="self_funded">
+                  {t.enums.scholarship.self_funded}
+                </option>
+              ) : null}
             </select>
             {errors.scholarshipStatus ? (
               <p className={errorClass}>{errors.scholarshipStatus.message}</p>
@@ -681,7 +683,10 @@ export default function StudentForm({
                   >
                     {room.code} — {room.occupiedBeds}/{room.bedCapacity} (
                     {room.freeBeds > 0
-                      ? `${room.freeBeds} ${t.form.bedFreeTag}`
+                      ? interpolate(t.roomIntegration.freeBedsLabel, {
+                          free: room.freeBeds,
+                          capacity: room.bedCapacity,
+                        })
                       : t.roomIntegration.roomStatusFull}
                     )
                   </option>

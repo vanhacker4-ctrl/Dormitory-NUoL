@@ -2,18 +2,123 @@ import type { FloorNumber, RoomCategory } from "./dormitory";
 
 export type LanguageCode = "km" | "en" | "lo";
 
-export type UserRole = "admin" | "staff" | "viewer";
+export type UserRole = "admin" | "staff" | "leader" | "viewer";
 
 export type AppPortalView = "user" | "admin";
 
+export interface LeaderPermissions {
+  canViewStudents: boolean;
+  canViewSensitivePII: boolean;
+  canReviewRequests: boolean;
+  canApproveRequests: boolean;
+  canAssignRequests: boolean;
+  canResolveRequests: boolean;
+  canSendTargetedPush: boolean;
+}
+
 export interface AdminSession {
   authenticated: boolean;
-  role: "admin" | "staff";
+  role: "admin" | "staff" | "leader";
   username: string;
   displayName: string;
   token: string;
   expiresAt?: string;
   signedInAt: string;
+  leaderSlot?: 1 | 2 | 3;
+  assignedFloor?: FloorNumber | null;
+  permissions?: LeaderPermissions;
+}
+
+export interface StudentLeaderConfig {
+  id: string;
+  slotNumber: 1 | 2 | 3;
+  email: string;
+  displayName: string;
+  title: string;
+  assignedFloor: FloorNumber | null;
+  isActive: boolean;
+  hasPassword: boolean;
+  permissions: LeaderPermissions;
+  updatedBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type StudentRequestCategory =
+  | "maintenance"
+  | "room_transfer"
+  | "facility"
+  | "complaint"
+  | "leave"
+  | "other";
+
+export type StudentRequestPriority = "low" | "normal" | "high" | "urgent";
+
+export type StudentRequestStatus =
+  | "submitted"
+  | "in_review"
+  | "approved"
+  | "in_progress"
+  | "resolved"
+  | "rejected";
+
+export interface StudentRequestEvent {
+  id: string;
+  requestId: string;
+  actorId: string;
+  actorRole: string;
+  actorName: string;
+  fromStatus: string;
+  toStatus: string;
+  note: string;
+  createdAt: string;
+}
+
+export interface StudentRequestRecord {
+  id: string;
+  requestCode: string;
+  studentId: string;
+  requesterName: string;
+  requesterEmail: string;
+  requesterPhone: string;
+  floor: FloorNumber;
+  roomNumber: string;
+  category: StudentRequestCategory;
+  priority: StudentRequestPriority;
+  title: string;
+  description: string;
+  status: StudentRequestStatus;
+  assignedLeaderId: string | null;
+  resolutionNote: string;
+  reviewedBy: string;
+  reviewedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  events: StudentRequestEvent[];
+}
+
+export interface PushNotificationPreferences {
+  enableRequestUpdates: boolean;
+  enableAnnouncements: boolean;
+  enableUrgentAlerts: boolean;
+  floorFilter: "all" | "1" | "2" | "3";
+}
+
+export interface PersistentNotificationItem {
+  id: string;
+  title: string;
+  body: string;
+  category: "request_update" | "announcement" | "leader_alert" | "system";
+  targetType: "all" | "role" | "floor" | "room" | "email";
+  targetValue: string;
+  url: string;
+  relatedRequestId: string | null;
+  createdBy: string;
+  createdByRole: string;
+  createdAt: string;
+  sentCount?: number;
+  expiredCount?: number;
+  failedCount?: number;
 }
 
 export interface StudentSubmissionReceipt {

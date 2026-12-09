@@ -258,14 +258,20 @@ const DEMO_SEED_ROWS = [
 ];
 
 async function run() {
-  const sqlPath = path.join(rootDir, "db", "migrations", "001_init_students.sql");
-  const ddl = fs.readFileSync(sqlPath, "utf8");
+  const migrationsDir = path.join(rootDir, "db", "migrations");
+  const migrationFiles = fs
+    .readdirSync(migrationsDir)
+    .filter((f) => f.endsWith(".sql"))
+    .sort();
 
   const client = new Client({ connectionString: directUrl });
   await client.connect();
   try {
     await client.query("BEGIN");
-    await client.query(ddl);
+    for (const fileName of migrationFiles) {
+      const ddl = fs.readFileSync(path.join(migrationsDir, fileName), "utf8");
+      await client.query(ddl);
+    }
 
     const countRes = await client.query("SELECT COUNT(*)::int AS cnt FROM students");
     const existingCount = countRes.rows[0]?.cnt ?? 0;

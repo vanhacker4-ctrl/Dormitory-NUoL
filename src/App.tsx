@@ -1,13 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { MotionConfig } from "framer-motion";
-import AdminLoginView from "./components/admin/AdminLoginView";
-import AdminPage from "./components/admin/AdminPage";
 import CampusInfoSections from "./components/CampusInfoSections";
 import DormitoryAnimationCanvas from "./components/DormitoryAnimationCanvas";
 import HeroAndShowcaseSections from "./components/HeroAndShowcaseSections";
 import Navbar from "./components/Navbar";
 import ScrollProgressRail from "./components/ScrollProgressRail";
-import StudentSelfPortal from "./components/student-management/StudentSelfPortal";
+
+const AdminLoginView = lazy(() => import("./components/admin/AdminLoginView"));
+const AdminPage = lazy(() => import("./components/admin/AdminPage"));
+const StudentSelfPortal = lazy(
+  () => import("./components/student-management/StudentSelfPortal")
+);
 import { NAV_ITEMS } from "./data/dormitoryData";
 import { useStudentStore } from "./store/useStudentStore";
 import type { CameraPresetId, FloorNumber, ThemeMode } from "./types/dormitory";
@@ -210,15 +213,23 @@ export default function App() {
       />
 
       {portalView === "admin" ? (
-        adminSession?.authenticated ? (
-          <AdminPage
-            theme={theme}
-            onToggleTheme={handleToggleTheme}
-            onFocusRoomIn3DFromAdmin={handleFocusRoomIn3DFromAdmin}
-          />
-        ) : (
-          <AdminLoginView theme={theme} onToggleTheme={handleToggleTheme} />
-        )
+        <Suspense
+          fallback={
+            <div className="relative z-10 flex min-h-screen items-center justify-center text-xs font-bold text-slate-900 dark:text-white">
+              Loading Admin Portal...
+            </div>
+          }
+        >
+          {adminSession?.authenticated ? (
+            <AdminPage
+              theme={theme}
+              onToggleTheme={handleToggleTheme}
+              onFocusRoomIn3DFromAdmin={handleFocusRoomIn3DFromAdmin}
+            />
+          ) : (
+            <AdminLoginView theme={theme} onToggleTheme={handleToggleTheme} />
+          )}
+        </Suspense>
       ) : (
         <>
           {/* Layer 20: Fixed top navigation & floating section rail */}
@@ -264,7 +275,18 @@ export default function App() {
             <CampusInfoSections
               onFocusRoomIn3D={handleFocusRoomIn3D}
               onNavigate={handleNavigate}
-              studentManagementSlot={<StudentSelfPortal />}
+              studentManagementSlot={
+                <Suspense
+                  fallback={
+                    <section
+                      id="student-management"
+                      className="mx-auto min-h-[24rem] max-w-7xl px-4 py-10 sm:px-8"
+                    />
+                  }
+                >
+                  <StudentSelfPortal />
+                </Suspense>
+              }
             />
           </main>
         </>

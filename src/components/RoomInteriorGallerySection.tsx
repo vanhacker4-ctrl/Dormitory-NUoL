@@ -11,6 +11,8 @@ import {
   X,
 } from "lucide-react";
 import { ROOM_GALLERY_ITEMS } from "../data/dormitoryData";
+import { TRANSLATIONS } from "../i18n/translations";
+import { useStudentStore } from "../store/useStudentStore";
 import type { CameraPresetId, FloorNumber } from "../types/dormitory";
 import {
   MOTION_TIMING,
@@ -31,6 +33,8 @@ export default function RoomInteriorGallerySection({
 }: RoomInteriorGallerySectionProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+  const language = useStudentStore((s) => s.language);
+  const t = TRANSLATIONS[language];
 
   const activeItem = ROOM_GALLERY_ITEMS[activeIndex] ?? ROOM_GALLERY_ITEMS[0];
 
@@ -87,20 +91,20 @@ export default function RoomInteriorGallerySection({
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-900 dark:text-cyan-200">
               <Images className="h-3 w-3" />
-              <span>Room Interior Gallery</span>
+              <span>{t.site.gallery.badge}</span>
             </span>
             <WordRevealText
               as="h2"
               mode="inView"
               delay={0.06}
-              text="Inside the Dormitory Room — Detailed Photo Tour"
+              text={t.site.gallery.title}
               className="text-sm font-bold text-slate-950 sm:text-base dark:text-white"
             />
           </div>
 
           <div className="relative z-20 flex items-center gap-2">
             <span className="font-display text-xs font-bold text-cyan-800 dark:text-cyan-300">
-              Photo {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {t.site.gallery.photoLabel} {String(activeIndex + 1).padStart(2, "0")} /{" "}
               {String(ROOM_GALLERY_ITEMS.length).padStart(2, "0")}
             </span>
             <button
@@ -148,7 +152,7 @@ export default function RoomInteriorGallerySection({
                 className="glass-modal absolute right-3 bottom-3 z-20 flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold text-slate-900 shadow transition hover:scale-105 dark:text-white"
               >
                 <Maximize2 className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-300" />
-                <span>Zoom Photo</span>
+                <span>{t.site.gallery.zoomPhoto}</span>
               </button>
             </div>
           </div>
@@ -185,7 +189,7 @@ export default function RoomInteriorGallerySection({
 
                 <div className="glass-surface mt-3 inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold text-slate-900 dark:text-slate-100">
                   <Ruler className="h-3.5 w-3.5 text-cyan-700 dark:text-cyan-300" />
-                  <span>Dimensions: {activeItem.dimensions}</span>
+                  <span>{t.site.gallery.dimensionsLabel}: {activeItem.dimensions}</span>
                 </div>
 
                 <motion.ul
@@ -220,7 +224,7 @@ export default function RoomInteriorGallerySection({
                 className="relative z-20 flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-cyan-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-cyan-600 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
               >
                 <Eye className="h-3.5 w-3.5" />
-                <span>View Full 3D Cutaway</span>
+                <span>{t.site.gallery.viewCutaway}</span>
               </button>
               <button
                 type="button"
@@ -229,7 +233,7 @@ export default function RoomInteriorGallerySection({
                 }
                 className="glass-surface relative z-20 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-cyan-500/15 dark:text-slate-100"
               >
-                Ask / Book
+                {t.site.gallery.askBook}
               </button>
             </div>
           </div>

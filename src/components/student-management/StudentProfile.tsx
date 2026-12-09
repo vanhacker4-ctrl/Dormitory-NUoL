@@ -235,7 +235,11 @@ export default function StudentProfile({
                 {t.form.major} • {t.form.academicYear}
               </dt>
               <dd className="font-semibold text-slate-950 dark:text-white">
-                {student.major} ({t.form.yearPrefix} {student.academicYear})
+                {student.major} (
+                {student.academicYear === 6
+                  ? t.form.graduateYear
+                  : `${t.form.yearPrefix} ${student.academicYear}`}
+                )
               </dd>
             </div>
             <div>

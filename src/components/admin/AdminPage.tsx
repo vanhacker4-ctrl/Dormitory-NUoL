@@ -5,9 +5,11 @@ import {
   AlertCircle,
   ArrowLeft,
   BedDouble,
+  BellRing,
   Building2,
   Check,
   CheckCircle2,
+  ClipboardList,
   Database,
   DoorOpen,
   Download,
@@ -21,6 +23,7 @@ import {
   Moon,
   Plus,
   RotateCcw,
+  Shield,
   Sun,
   UserCheck,
   UserMinus,
@@ -55,6 +58,11 @@ import StudentDeleteDialog from "../student-management/StudentDeleteDialog";
 import StudentDetailsModal from "../student-management/StudentDetailsModal";
 import StudentForm from "../student-management/StudentForm";
 import StudentTable from "../student-management/StudentTable";
+import {
+  AdminLeadersConfigPanel,
+  AdminPushBroadcastPanel,
+  AdminRequestsWorkflowPanel,
+} from "./AdminRequestsLeadersPushPanels";
 
 interface AdminPageProps {
   theme: ThemeMode;
@@ -65,7 +73,14 @@ interface AdminPageProps {
   ) => void;
 }
 
-type AdminTab = "overview" | "students" | "rooms" | "system";
+type AdminTab =
+  | "overview"
+  | "requests"
+  | "students"
+  | "rooms"
+  | "leaders"
+  | "notifications"
+  | "system";
 
 const LANG_OPTIONS: Array<{ code: LanguageCode; label: string }> = [
   { code: "km", label: "KH" },
@@ -574,28 +589,60 @@ export default function AdminPage({
               {(
                 [
                   {
-                    id: "overview",
+                    id: "overview" as const,
                     label: t.adminPage.tabs.overview,
                     icon: LayoutDashboard,
                     badge: pendingApplications.length,
+                    visible: true,
                   },
                   {
-                    id: "students",
+                    id: "requests" as const,
+                    label: "Student Requests",
+                    icon: ClipboardList,
+                    visible:
+                      role !== "leader" ||
+                      Boolean(adminSession?.permissions?.canReviewRequests),
+                  },
+                  {
+                    id: "students" as const,
                     label: t.adminPage.tabs.students,
                     icon: Users,
+                    visible:
+                      role !== "leader" ||
+                      Boolean(adminSession?.permissions?.canViewStudents),
                   },
                   {
-                    id: "rooms",
+                    id: "rooms" as const,
                     label: t.adminPage.tabs.rooms,
                     icon: Building2,
+                    visible:
+                      role !== "leader" ||
+                      Boolean(adminSession?.permissions?.canViewStudents),
                   },
                   {
-                    id: "system",
+                    id: "leaders" as const,
+                    label: "3 Leaders RBAC",
+                    icon: Shield,
+                    visible: role === "admin",
+                  },
+                  {
+                    id: "notifications" as const,
+                    label: "Web Push & Logs",
+                    icon: BellRing,
+                    visible:
+                      role !== "leader" ||
+                      Boolean(adminSession?.permissions?.canSendTargetedPush),
+                  },
+                  {
+                    id: "system" as const,
                     label: t.adminPage.tabs.system,
                     icon: Database,
+                    visible: role === "admin" || role === "staff",
                   },
-                ] as const
-              ).map((tab) => {
+                ]
+              )
+                .filter((tab) => tab.visible)
+                .map((tab) => {
                 const Icon = tab.icon;
                 const active = activeTab === tab.id;
                 return (
@@ -805,7 +852,7 @@ export default function AdminPage({
                             </span>
                             {app.isDemoData ? (
                               <span className="rounded bg-slate-900/10 px-1.5 py-0.5 text-[9px] font-bold dark:bg-white/10">
-                                DEMO DATA
+                                {t.dashboard.demoDataBadge}
                               </span>
                             ) : null}
                           </div>
@@ -1108,6 +1155,45 @@ export default function AdminPage({
                 </p>
               ) : null}
             </div>
+            </motion.div>
+          ) : null}
+
+          {/* Tab 5: Student Requests Workflow */}
+          {activeTab === "requests" && adminSession ? (
+            <motion.div
+              key="admin-tab-requests"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.32, ease: MOTION_TIMING.ease }}
+            >
+              <AdminRequestsWorkflowPanel session={adminSession} />
+            </motion.div>
+          ) : null}
+
+          {/* Tab 6: 3 Configurable Student Leaders & RBAC (Admin Only) */}
+          {activeTab === "leaders" && adminSession && role === "admin" ? (
+            <motion.div
+              key="admin-tab-leaders"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.32, ease: MOTION_TIMING.ease }}
+            >
+              <AdminLeadersConfigPanel session={adminSession} />
+            </motion.div>
+          ) : null}
+
+          {/* Tab 7: Web Push Broadcasts & Delivery Logs */}
+          {activeTab === "notifications" && adminSession ? (
+            <motion.div
+              key="admin-tab-notifications"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.32, ease: MOTION_TIMING.ease }}
+            >
+              <AdminPushBroadcastPanel session={adminSession} />
             </motion.div>
           ) : null}
         </AnimatePresence>
