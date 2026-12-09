@@ -5,7 +5,7 @@ export default defineConfig({
   functions: {
     api: {
       name: "dormitory api",
-      source: "api/index.ts",
+      source: "backend/index.ts",
       env: {
         ADMIN_AUTH_SECRET: {
           value: process.env.ADMIN_AUTH_SECRET,

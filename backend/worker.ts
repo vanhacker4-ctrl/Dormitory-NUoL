@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-import { createDormitoryApp } from "./createApp";
+import { createDormitoryApp } from "./app";
 
 export interface CloudflareWorkerEnv {
   ASSETS: {

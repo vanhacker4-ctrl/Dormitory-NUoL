@@ -2,7 +2,7 @@ import { parseEnv } from "@neon/env";
 import { attachDatabasePool } from "@neon/functions";
 import { Pool } from "pg";
 import config from "../neon";
-import { createDormitoryApp } from "./createApp";
+import { createDormitoryApp } from "./app";
 
 const env = parseEnv(config, "api");
 

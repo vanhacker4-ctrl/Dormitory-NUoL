@@ -23,7 +23,7 @@ function createLocalApiBridgePlugin(
           process.env[key] = value;
         }
       }
-      appPromise = runnerImport<WebApiModule>("/api/index.ts").then(
+      appPromise = runnerImport<WebApiModule>("/backend/index.ts").then(
         (res) => res.module.default
       );
     }

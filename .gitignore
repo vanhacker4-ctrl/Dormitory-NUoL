@@ -18,3 +18,7 @@ dist/
 .neon
 .wrangler/
 worker-configuration.d.ts
+
+# Local AI agent skills
+.agents/
+skills-lock.json
