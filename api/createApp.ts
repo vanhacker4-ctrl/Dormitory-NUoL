@@ -729,31 +729,48 @@ app.post("/api/v1/admin/login", async (c) => {
     role = "staff";
     displayName = runtimeEnv.STAFF_EMAIL?.trim() || "Dormitory Staff Operator";
   } else if (identifier && passcode) {
-    const leaderRes = await pool.query<{
-      slot_number: 1 | 2 | 3;
-      email: string;
-      display_name: string;
-      assigned_floor: 1 | 2 | 3 | null;
-      password_hash: string;
-      is_active: boolean;
-      permissions: Partial<LeaderPermissions>;
-    }>(
-      `SELECT slot_number, email, display_name, assigned_floor, password_hash, is_active, permissions
-       FROM student_leaders
-       WHERE LOWER(TRIM(email)) = $1 AND is_active = TRUE
-       LIMIT 1`,
-      [identifier]
-    );
-    const leader = leaderRes.rows[0];
-    if (leader && verifyLeaderPassword(passcode, leader.password_hash)) {
-      role = "leader";
-      displayName = leader.display_name;
-      leaderSlot = Number(leader.slot_number) as 1 | 2 | 3;
-      assignedFloor =
-        leader.assigned_floor === null
-          ? null
-          : (Number(leader.assigned_floor) as 1 | 2 | 3);
-      permissions = normalizePermissions(leader.permissions);
+    try {
+      const leaderRes = await pool.query<{
+        slot_number: 1 | 2 | 3;
+        email: string;
+        display_name: string;
+        assigned_floor: 1 | 2 | 3 | null;
+        password_hash: string;
+        is_active: boolean;
+        permissions: Partial<LeaderPermissions>;
+      }>(
+        `SELECT slot_number, email, display_name, assigned_floor, password_hash, is_active, permissions
+         FROM student_leaders
+         WHERE LOWER(TRIM(email)) = $1 AND is_active = TRUE
+         LIMIT 1`,
+        [identifier]
+      );
+      const leader = leaderRes.rows[0];
+      if (leader && verifyLeaderPassword(passcode, leader.password_hash)) {
+        role = "leader";
+        displayName = leader.display_name;
+        leaderSlot = Number(leader.slot_number) as 1 | 2 | 3;
+        assignedFloor =
+          leader.assigned_floor === null
+            ? null
+            : (Number(leader.assigned_floor) as 1 | 2 | 3);
+        permissions = normalizePermissions(leader.permissions);
+      }
+    } catch (err) {
+      const pgErr = err as { code?: string; message?: string };
+      console.error("[admin/login] Database lookup error:", pgErr?.message ?? err);
+      const detail =
+        pgErr?.code === "42P01"
+          ? "Database schema is not initialized. Run `npm run db:migrate` first."
+          : "Database connection failed. Check DATABASE_URL in .env.local.";
+      return c.json(
+        {
+          title: "Service Unavailable",
+          status: 503,
+          detail,
+        },
+        503
+      );
     }
   }
 
