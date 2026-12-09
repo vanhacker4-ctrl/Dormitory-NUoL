@@ -138,10 +138,35 @@ export interface DormitoryRuntimeEnv {
   onBackgroundTask?: (promise: Promise<unknown>) => void;
 }
 
+export function validateDormitoryRuntimeEnv(
+  runtimeEnv: Partial<DormitoryRuntimeEnv>
+): void {
+  const requiredKeys: Array<keyof DormitoryRuntimeEnv> = [
+    "ADMIN_AUTH_SECRET",
+    "ADMIN_PASSCODE",
+    "STAFF_PASSCODE",
+    "VAPID_PUBLIC_KEY",
+    "VAPID_PRIVATE_KEY",
+  ];
+
+  const missing = requiredKeys.filter((key) => {
+    const val = runtimeEnv[key];
+    return typeof val !== "string" || val.trim().length === 0;
+  });
+
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing required backend environment variables: ${missing.join(", ")}. ` +
+        `Copy .env.example to .env.local (or .dev.vars for Wrangler) and configure them.`
+    );
+  }
+}
+
 export function createDormitoryApp(
   pool: Pool,
   runtimeEnv: DormitoryRuntimeEnv
 ): Hono {
+  validateDormitoryRuntimeEnv(runtimeEnv);
 function signAdminToken(payload: AdminTokenPayload): string {
   const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const sig = createHmac("sha256", runtimeEnv.ADMIN_AUTH_SECRET)

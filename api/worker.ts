@@ -28,6 +28,34 @@ export default {
       return env.ASSETS.fetch(request);
     }
 
+    const requiredKeys: Array<keyof CloudflareWorkerEnv> = [
+      "DATABASE_URL",
+      "ADMIN_AUTH_SECRET",
+      "ADMIN_PASSCODE",
+      "STAFF_PASSCODE",
+      "VAPID_PUBLIC_KEY",
+      "VAPID_PRIVATE_KEY",
+    ];
+    const missing = requiredKeys.filter((key) => {
+      const val = env[key];
+      return typeof val !== "string" || val.trim().length === 0;
+    });
+    if (missing.length > 0) {
+      const detail = `Missing required Worker environment variables: ${missing.join(", ")}. Configure .dev.vars for local dev or Wrangler secrets for production.`;
+      console.error(`[worker] ${detail}`);
+      return new Response(
+        JSON.stringify({
+          title: "Server Configuration Error",
+          status: 500,
+          detail,
+        }),
+        {
+          status: 500,
+          headers: { "Content-Type": "application/problem+json" },
+        }
+      );
+    }
+
     const pool = new Pool({
       connectionString: env.DATABASE_URL,
       max: 1,

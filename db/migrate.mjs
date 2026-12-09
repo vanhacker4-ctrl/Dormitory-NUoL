@@ -9,7 +9,10 @@ const rootDir = path.resolve(__dirname, "..");
 const directUrl = process.env.DATABASE_URL_UNPOOLED;
 if (!directUrl) {
   console.error(
-    "Missing DATABASE_URL_UNPOOLED. Run with: node --env-file=.env.local db/migrate.mjs"
+    "Missing DATABASE_URL_UNPOOLED.\n" +
+      "1. Copy .env.example to .env.local\n" +
+      "2. Set DATABASE_URL_UNPOOLED to your direct PostgreSQL/Neon connection string\n" +
+      "3. Run: npm run db:migrate"
   );
   process.exit(1);
 }

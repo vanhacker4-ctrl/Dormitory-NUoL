@@ -1,10 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Pool } from "pg";
-import * as webPushNamespace from "web-push";
-
-const webPush =
-  (webPushNamespace as unknown as { default?: typeof webPushNamespace })
-    .default ?? webPushNamespace;
+import { sendNotification, setVapidDetails } from "web-push";
 
 export type NotificationCategory =
   | "request_update"
@@ -54,7 +50,7 @@ export function ensureVapidConfigured(
   subject?: string
 ): void {
   if (vapidConfigured) return;
-  webPush.setVapidDetails(
+  setVapidDetails(
     subject?.trim() || "mailto:vanhacker4@gmail.com",
     publicKey,
     privateKey
@@ -172,7 +168,7 @@ export async function dispatchTargetedWebPush(
     subscriptions.map(async (sub) => {
       const deliveryId = `deliv-${randomUUID()}`;
       try {
-        const result = await webPush.sendNotification(
+        const result = await sendNotification(
           {
             endpoint: sub.endpoint,
             keys: { p256dh: sub.p256dh, auth: sub.auth },

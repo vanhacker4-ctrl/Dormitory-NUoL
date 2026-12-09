@@ -92,7 +92,7 @@ function createLocalApiBridgePlugin(
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   const loaded = loadEnv(mode, process.cwd(), "");
   const branchId = loaded.NEON_BRANCH_ID || process.env.NEON_BRANCH_ID;
   const hostSuffix =
@@ -115,11 +115,28 @@ export default defineConfig(({ mode }) => {
     }
   }
 
-  const hasLocalApiBridge = Boolean(
-    (loaded.DATABASE_URL || process.env.DATABASE_URL) &&
-      (loaded.ADMIN_AUTH_SECRET || process.env.ADMIN_AUTH_SECRET) &&
-      (loaded.ADMIN_PASSCODE || process.env.ADMIN_PASSCODE)
-  );
+  const requiredLocalApiVars = [
+    "DATABASE_URL",
+    "ADMIN_AUTH_SECRET",
+    "ADMIN_PASSCODE",
+    "STAFF_PASSCODE",
+    "VAPID_PUBLIC_KEY",
+    "VAPID_PRIVATE_KEY",
+  ] as const;
+
+  const missingLocalApiVars = requiredLocalApiVars.filter((key) => {
+    const val = loaded[key] || process.env[key];
+    return typeof val !== "string" || val.trim().length === 0;
+  });
+
+  const hasLocalApiBridge = missingLocalApiVars.length === 0;
+
+  if (command === "serve" && !hasLocalApiBridge && !neonApiUrl) {
+    console.warn(
+      `\n[NUOL Dormitory Hub] Missing backend environment variables in .env.local: ${missingLocalApiVars.join(", ")}\n` +
+        `Copy .env.example to .env.local and fill in those values to enable the local /api/* database & login bridge.\n`
+    );
+  }
 
   return {
     plugins: [
